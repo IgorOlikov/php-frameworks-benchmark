@@ -12,7 +12,16 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Internal JSON API: no proxies, no CORS, no maintenance-mode file check, no
+        // defer() callbacks and no implicit model bindings. Input normalisation
+        // (TrimStrings, ConvertEmptyStringsToNull) and size/path checks stay.
+        $middleware->remove([
+            \Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks::class,
+            \Illuminate\Http\Middleware\TrustProxies::class,
+            \Illuminate\Http\Middleware\HandleCors::class,
+            \Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance::class,
+        ]);
+        $middleware->removeFromGroup('api', \Illuminate\Routing\Middleware\SubstituteBindings::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(fn (\App\Domain\Catalog\Exception\ProductNotFoundException $e) => response()->json(['error' => $e->getMessage()], 404));

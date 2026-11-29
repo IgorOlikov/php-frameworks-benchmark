@@ -1,0 +1,98 @@
+# Каталог: сравнение четырёх проектов на равных ресурсах (29.11.2026)
+
+## Стенд
+
+- Intel Core i7-8700K, 6 физических ядер / 12 потоков. Docker, `--cpuset-cpus` по физическим ядрам (без общих HT-соседей):
+  - **приложение**: ядра 3–4 → CPU `3,4,9,10` (4 потока) — одинаково для всех проектов; у FPM nginx и php-fpm делят эти же CPU;
+  - **PostgreSQL 18 / OpenSearch 2.19.3** (heap 2 ГиБ): ядра 0–1 → CPU `0,1,6,7`;
+  - **k6 2.3**: ядра 2 и 5 → CPU `2,5,8,11`.
+- Под нагрузкой приложение занимает ~400% из 400%, PostgreSQL ~200–250% из 400%: узкое место — PHP, а не БД и не k6.
+  Две первые раскладки отброшены: в первой Hyperf упирался в PostgreSQL, во второй — в k6.
+- У каждого проекта своя БД (`c_<project>`) и свой индекс (`p_<project>`), создаются самим приложением при старте.
+- Данные: 200 строк `postgres-read-fixture.sql`; 200 документов `search-fixture.py` (исправленная версия, см. ниже).
+- DB: `postgres-read.js`, 100 VU, 30 с; поиск: `opensearch-app.tmp.js`, 200 VU, 45 с, проверка 20 товаров в ответе.
+  Перед каждым замером 8 с прогрева. Во всех прогонах финала 0 ошибок и 0 проваленных проверок.
+
+## Итог (контрольный раунд с замером CPU и памяти)
+
+| Проект | DB до | DB после | Прирост | Поиск до | Поиск после | Прирост |
+|---|---:|---:|---:|---:|---:|---:|
+| Hyperf + Swoole | 10 014 | **15 992** (W8) | +60% | 3 562 | **4 449** (W8) | +25% |
+| Laravel Octane | 2 111 | **5 785** (W8) | +174% | 1 221 | **2 144** (W16) | +76% |
+| Symfony RoadRunner | 4 504 | **5 342** (W24) | +19% | 2 403 | **2 517** (W12) | +5% |
+| Symfony PHP-FPM | 3 038 | **3 875** (W12) | +28% | 1 489 | **1 702** (W24) | +14% |
+
+До оптимизации порядок: Hyperf > RR > FPM > Octane. После Octane второй по БД и третий по поиску; FPM последний в обоих тестах.
+
+## CPU и память (cgroup, `memory.current − inactive_file`, как в `docker stats`)
+
+| Проект / тест | W | RPS | CPU прил. | RPS/поток | Память покой | Память пик | CPU БД/OS |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Hyperf до, БД / поиск | 12 | 10 014 / 3 562 | 372% / 400% | 2 692 / 891 | 48 / 62 МиБ | 73 / 88 МиБ | 231% / 161% |
+| Hyperf после, БД / поиск | 8 | 15 992 / 4 449 | 395% / 400% | 4 049 / 1 112 | 45 / 68 МиБ | 74 / 103 МиБ | 234% / 208% |
+| Octane до, БД / поиск | 12 | 2 111 / 1 221 | 397% / 398% | 532 / 307 | 339 / 380 МиБ | 381 / 463 МиБ | 50% / 56% |
+| Octane после, БД / поиск | 8 / 16 | 5 785 / 2 144 | 399% / 400% | 1 450 / 536 | 175 / 211 МиБ | 185 / 233 МиБ | 77% / 94% |
+| RR до, БД / поиск | 24 | 4 504 / 2 403 | 398% / 397% | 1 132 / 605 | 396 / 488 МиБ | 502 / 621 МиБ | 107% / 101% |
+| RR после, БД / поиск | 24 / 12 | 5 342 / 2 517 | 396% / 395% | 1 349 / 637 | 462 / 241 МиБ | 650 / 435 МиБ | 80% / 117% |
+| FPM до, БД / поиск | 48 | 3 038 / 1 489 | 400% / 400% | 760 / 372 | 39 / 83 МиБ | 85 / 128 МиБ | 74% / 68% |
+| FPM после, БД / поиск | 12 / 24 | 3 875 / 1 702 | 400% / 400% | 969 / 426 | 32 / 35 МиБ | 45 / 82 МиБ | 54% / 77% |
+
+- Приложение загружает выделенные 4 потока на 393–400% (кроме исходного Hyperf в тесте БД), значит ограничивает PHP.
+- Эмуляция prepare снизила CPU PostgreSQL на 1 000 RPS с ~24% до 13–15% у всех проектов.
+- Самые экономные по памяти — Hyperf и FPM; RoadRunner растёт почти линейно с числом воркеров (exec-процессы без copy-on-write).
+- Скрипты: `bench-measure.sh` (прогрев + k6 + мониторинг), `bench-mon.py` (CPU/память из cgroup).
+
+## Что изменено
+
+### Все проекты
+- **`search-fixture.py`** (symfony-fpm, symfony-rr): даты `...T00:00:00Z` → `+00:00`. `new DateTimeImmutable('...Z')`
+  стоит ~11,7 мкс против ~0,8 мкс (timelib ищет `Z` в таблице аббревиатур), а API сам индексирует даты в ATOM.
+  40 дат на ответ съедали ~30% CPU поиска у всех проектов одинаково.
+- **`PDO::ATTR_EMULATE_PREPARES = true`** (Octane `config/database.php`, Hyperf `config/autoload/databases.php`,
+  Symfony `ConnectionFactory`; можно выключить через `DB_EMULATE_PREPARES=false`). Нативные prepare в pdo_pgsql — это
+  Parse/Bind/Execute плюс DEALLOCATE, эмуляция — один запрос. DB: Octane +11%, Hyperf +17%, FPM +5%, RR +9%.
+  Запись проверена: boolean и int сохраняются и читаются корректно.
+
+### Laravel Octane
+1. `swoole.clear_opcache=false` — Octane вызывал `opcache_reset()` при старте каждого воркера, OPcache застревал в
+   `restart_pending` (≈65 файлов в кеше вместо ≈735).
+2. `octane.task_workers=0` — `--task-workers=0` из CLI превращался в `auto` (лишний task-воркер на каждый CPU).
+3. `docker/php.ini`: `validate_timestamps=0`, JIT tracing (+30%).
+4. Use case'ы и репозиторий — singleton и прогрев в `octane.warm` (иначе sandbox-клон создаёт их заново).
+5. `App\Octane\PrepareSandbox`: 19 нужных Octane-listener'ов создаются один раз на воркер и вызываются из одного
+   listener'а. Стандартные ~35 штук на каждый запрос резолвились через контейнер (+8%, затем ещё +5–7%).
+6. `bootstrap/app.php`: убраны `TrustProxies`, `HandleCors`, `PreventRequestsDuringMaintenance`,
+   `InvokeDeferredCallbacks`, `SubstituteBindings` (+24%). **CORS для публичного API нужно вернуть.**
+
+### Hyperf
+- `config/autoload/server.php`: `OPTION_MAX_REQUEST` 10 000 → `env('SWOOLE_MAX_REQUEST', 200000)` (БД +30%).
+  При 12k RPS каждый воркер перезапускался раз в ~6 с (69 раз за замер), старый воркер упирался в exit timeout и убивался принудительно,
+  изредка с ошибками. Тот же тест у Octane, RR и FPM (`--max-requests`, `max_jobs`, `pm.max_requests`) эффекта не дал — у них не менялось.
+- `docker/php/prod.ini`: JIT tracing (поиск +25%).
+- `compose.prod.yaml`: `METRIC_DRIVER=noop` по умолчанию. Prometheus-middleware стоил ~5% на БД; вернуть — `METRIC_DRIVER=prometheus`.
+- Лучшее число воркеров на 4 потоках — 8. При 4 воркерах пул БД (10 на воркер) не выдерживает 100 VU (6 ошибок).
+  `OPENSEARCH_COROUTINE_CONCURRENCY=25` результат не улучшил.
+
+### Symfony PHP-FPM
+- `docker/start.sh`: OPcache preload скомпилированного контейнера после `cache:warmup` (DB +20%, поиск +14%;
+  отключается `PRELOAD=0`). Preload нельзя класть в общий php.ini: `bin/init.php` стартует раньше, чем создаётся файл.
+- Пул: 12–24 процесса на 4 потока лучше, чем 48.
+- Без эффекта или хуже: JIT (3 000 против 3 024), keep-alive nginx↔FPM (`fastcgi_keep_conn`): 2 092 RPS и ошибки.
+
+### Symfony RoadRunner
+- `docker/php.ini`: JIT tracing (DB +9%). Число воркеров 8–24 почти не влияет.
+
+## Что смотрели и не меняли
+- Режимы Swoole у Octane (SWOOLE_BASE, `dispatch_mode` 1/3) — без эффекта.
+- Голый Guzzle HandlerStack для клиента OpenSearch в Octane — без эффекта (SDK ходит через PSR-18 `sendRequest`).
+- FormRequest в Laravel стоит ~10% CPU поиска, но это штатный путь валидации. Прошлое исследование дало +1,7% от замены.
+- Hyperf и Symfony используют тот же SDK OpenSearch и Guzzle, что и Octane.
+
+## Замечания
+- Octane отклоняет `"description": ""` (422 из-за `ConvertEmptyStringsToNull`), Hyperf и Symfony принимают.
+  Так было и до изменений.
+- Число воркеров зависит от машины. `OCTANE_WORKERS`, `SWOOLE_WORKER_NUM`, `WORKERS` в compose не менялись
+  .
+- Разброс повторных прогонов 2–6%.
+
+Сырые результаты всех итераций: `benchmark-2026-11-29-raw.txt`. Скрипты стенда: `bench-app.sh`, `bench-k6.sh`, `bench-run.sh`.

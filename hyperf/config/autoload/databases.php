@@ -16,6 +16,10 @@ return [
         'prefix' => env('DB_PREFIX', ''),
         'schema' => env('DB_SCHEMA', 'public'),
         'sslmode' => env('DB_SSLMODE', 'prefer'),
+        'options' => [
+            // One round trip per query instead of Parse/Bind/Execute + DEALLOCATE for native prepares.
+            PDO::ATTR_EMULATE_PREPARES => filter_var(env('DB_EMULATE_PREPARES', true), FILTER_VALIDATE_BOOL),
+        ],
         'pool' => [
             'min_connections' => (int) env('DB_POOL_MIN', 1),
             'max_connections' => (int) env('DB_POOL_MAX', 10),

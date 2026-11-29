@@ -16,7 +16,12 @@ use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    public $bindings = [
+    /**
+     * Stateless services live for the whole worker lifetime. As plain $bindings the
+     * container rebuilt them via Reflection on every request, because Octane flushes
+     * the cached controller instance before each request.
+     */
+    public $singletons = [
         CreateProductUseCaseInterface::class => CreateProductUseCase::class,
         GetProductUseCaseInterface::class => GetProductUseCase::class,
         SearchProductsUseCaseInterface::class => SearchProductsUseCase::class,

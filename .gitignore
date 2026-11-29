@@ -1,0 +1,7 @@
+# IDE
+.idea/
+
+# Benchmark harness: runtime output and the PDF copy rendered next to its HTML source
+reports/k6.json
+reports/benchmark-raw.txt
+reports/*.pdf

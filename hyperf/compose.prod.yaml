@@ -21,6 +21,8 @@ services:
     environment:
       APP_NAME: catalog
       APP_ENV: prod
+      # Prometheus metrics middleware costs ~5% DB throughput; set to prometheus to scrape :9502.
+      METRIC_DRIVER: ${METRIC_DRIVER:-noop}
       SCAN_CACHEABLE: "true"
       SWOOLE_WORKER_NUM: ${SWOOLE_WORKER_NUM:-12}
       SWOOLE_REACTOR_NUM: ${SWOOLE_REACTOR_NUM:-4}

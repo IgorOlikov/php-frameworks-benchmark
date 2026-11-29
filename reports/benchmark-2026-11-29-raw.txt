@@ -1,0 +1,242 @@
+pg warm vus=100 rps=6732 p95=19.81 p99=24.67 checks_fail=0 req_fail=0
+pg octane-opt-W12 vus=100 rps=6984 p95=18.73 p99=22.90 checks_fail=0 req_fail=0
+pg warm vus=100 rps=9338 p95=18.67 p99=28.15 checks_fail=0 req_fail=0
+pg hyperf-base-W12 vus=100 rps=11003 p95=14.64 p99=24.77 checks_fail=0 req_fail=0
+os warm vus=200 rps=3861 p95=85.53 p99=109.17 checks_fail=0 req_fail=0
+os hyperf-base-W12 vus=200 rps=4848 p95=91.30 p99=115.09 checks_fail=0 req_fail=0
+pg warm vus=100 rps=7367 p95=17.20 p99=26.53 checks_fail=0 req_fail=0
+pg hyperf-base-W6 vus=100 rps=9259 p95=14.47 p99=24.98 checks_fail=0 req_fail=0
+os warm vus=200 rps=4996 p95=107.85 p99=130.97 checks_fail=0 req_fail=0
+os hyperf-base-W6 vus=200 rps=4674 p95=59.44 p99=71.47 checks_fail=0 req_fail=0
+pg warm vus=100 rps=8921 p95=18.35 p99=26.72 checks_fail=0 req_fail=0
+pg hyperf-base-W8 vus=100 rps=12308 p95=14.07 p99=23.98 checks_fail=0 req_fail=0
+os warm vus=200 rps=5035 p95=81.04 p99=116.85 checks_fail=0 req_fail=0
+os hyperf-base-W8 vus=200 rps=4987 p95=64.17 p99=77.73 checks_fail=0 req_fail=0
+pg warm vus=100 rps=8011 p95=17.36 p99=26.32 checks_fail=0 req_fail=0
+pg hyperf-jit-W6 vus=100 rps=12589 p95=15.32 p99=25.11 checks_fail=0 req_fail=0
+os warm vus=200 rps=5365 p95=56.65 p99=79.08 checks_fail=0 req_fail=0
+os hyperf-jit-W6 vus=200 rps=5443 p95=52.67 p99=65.40 checks_fail=0 req_fail=0
+pg warm vus=100 rps=9209 p95=16.80 p99=26.11 checks_fail=0 req_fail=0
+pg hyperf-jit-W8 vus=100 rps=11804 p95=10.70 p99=20.16 checks_fail=0 req_fail=0
+pg probe vus=100 rps=11502 p95=13.50 p99=23.96 checks_fail=0 req_fail=0
+=== layout v2: app 3,4,9,10 | pg/os 0,1,2,6,7,8 | k6 5,11
+pg probe vus=100 rps=9732 p95=17.34 p99=26.17 checks_fail=0 req_fail=0
+pg warm vus=100 rps=2104 p95=57.11 p99=64.28 checks_fail=0 req_fail=0
+pg octane-orig-W8 vus=100 rps=2123 p95=55.40 p99=59.25 checks_fail=0 req_fail=0
+os warm vus=200 rps=1201 p95=189.13 p99=211.86 checks_fail=0 req_fail=0
+os octane-orig-W8 vus=200 rps=1222 p95=185.88 p99=199.80 checks_fail=0 req_fail=0
+pg warm vus=100 rps=2080 p95=62.34 p99=71.92 checks_fail=0 req_fail=0
+pg octane-orig-W12 vus=100 rps=2116 p95=60.96 p99=66.86 checks_fail=0 req_fail=0
+os warm vus=200 rps=1205 p95=197.08 p99=221.48 checks_fail=0 req_fail=0
+os octane-orig-W12 vus=200 rps=1221 p95=200.69 p99=218.06 checks_fail=0 req_fail=0
+pg warm vus=100 rps=4773 p95=24.08 p99=26.53 checks_fail=0 req_fail=0
+pg octane-opt-W8 vus=100 rps=4971 p95=23.50 p99=25.32 checks_fail=0 req_fail=0
+os warm vus=200 rps=1950 p95=113.98 p99=145.33 checks_fail=0 req_fail=0
+os octane-opt-W8 vus=200 rps=2022 p95=109.97 p99=115.97 checks_fail=0 req_fail=0
+pg warm vus=100 rps=4835 p95=26.85 p99=31.35 checks_fail=0 req_fail=0
+pg octane-opt-W16 vus=100 rps=4992 p95=26.41 p99=29.50 checks_fail=0 req_fail=0
+os warm vus=200 rps=1958 p95=117.85 p99=142.57 checks_fail=0 req_fail=0
+os octane-opt-W16 vus=200 rps=2024 p95=112.28 p99=123.78 checks_fail=0 req_fail=0
+pg prof vus=100 rps=3611 p95=32.27 p99=34.41 checks_fail=0 req_fail=0
+pg warm vus=100 rps=4995 p95=23.24 p99=27.37 checks_fail=0 req_fail=0
+pg octane-v6-batched-listeners-W8 vus=100 rps=5237 p95=22.47 p99=24.52 checks_fail=0 req_fail=0
+os warm vus=200 rps=2001 p95=110.55 p99=134.28 checks_fail=0 req_fail=0
+os octane-v6-batched-listeners-W8 vus=200 rps=2059 p95=108.06 p99=113.64 checks_fail=0 req_fail=0
+pg warm vus=100 rps=4722 p95=24.34 p99=27.49 checks_fail=0 req_fail=0
+pg octane-opt-W8-repeat vus=100 rps=4904 p95=23.88 p99=25.75 checks_fail=0 req_fail=0
+pg warm vus=100 rps=5576 p95=21.29 p99=28.05 checks_fail=0 req_fail=0
+pg octane-v7-emulate-W8 vus=100 rps=5844 p95=19.85 p99=23.03 checks_fail=0 req_fail=0
+pg warm vus=100 rps=5056 p95=22.74 p99=25.69 checks_fail=0 req_fail=0
+pg octane-v7-native-W8 vus=100 rps=5256 p95=22.37 p99=24.24 checks_fail=0 req_fail=0
+pg warm vus=100 rps=10389 p95=22.48 p99=30.72 checks_fail=0 req_fail=0
+pg hyperf-base-W8 vus=100 rps=9942 p95=17.30 p99=26.37 checks_fail=0 req_fail=0
+os warm vus=200 rps=3502 p95=112.04 p99=137.05 checks_fail=0 req_fail=0
+os hyperf-base-W8 vus=200 rps=3555 p95=98.35 p99=125.06 checks_fail=0 req_fail=0
+pg warm vus=100 rps=11232 p95=21.20 p99=29.71 checks_fail=0 req_fail=0
+pg hyperf-jit-W8 vus=100 rps=10209 p95=14.42 p99=23.57 checks_fail=0 req_fail=0
+os warm vus=200 rps=3285 p95=225.94 p99=291.85 checks_fail=0 req_fail=0
+os hyperf-jit-W8 vus=200 rps=4438 p95=81.52 p99=95.95 checks_fail=0 req_fail=0
+pg warm vus=100 rps=8459 p95=19.13 p99=27.35 checks_fail=0 req_fail=0
+pg hyperf-jit-nometric-W8 vus=100 rps=10770 p95=14.78 p99=24.39 checks_fail=0 req_fail=0
+os warm vus=200 rps=4258 p95=125.79 p99=154.62 checks_fail=0 req_fail=0
+os hyperf-jit-nometric-W8 vus=200 rps=4493 p95=70.04 p99=89.26 checks_fail=0 req_fail=0
+pg warm vus=100 rps=9501 p95=16.92 p99=26.26 checks_fail=0 req_fail=0
+pg hyperf-jit-nometric-emul-W8 vus=100 rps=12586 p95=11.85 p99=22.40 checks_fail=0 req_fail=0
+pg probe vus=100 rps=13105 p95=12.45 p99=22.68 checks_fail=0 req_fail=0
+=== layout v3: app 3,4,9,10 | pg/os 0,1,6,7 | k6 2,5,8,11
+pg probe vus=100 rps=13241 p95=11.60 p99=17.40 checks_fail=0 req_fail=0
+pg probe200 vus=200 rps=12902 p95=20.15 p99=30.59 checks_fail=0 req_fail=0
+pg warm vus=100 rps=2082 p95=59.28 p99=70.48 checks_fail=0 req_fail=0
+pg octane-orig-W8 vus=100 rps=2115 p95=56.02 p99=60.36 checks_fail=0 req_fail=0
+os warm vus=200 rps=1182 p95=194.31 p99=241.66 checks_fail=0 req_fail=0
+os octane-orig-W8 vus=200 rps=1223 p95=186.52 p99=200.88 checks_fail=0 req_fail=0
+pg warm vus=100 rps=5650 p95=18.92 p99=21.25 checks_fail=0 req_fail=0
+pg octane-v7-W8 vus=100 rps=5864 p95=18.72 p99=21.43 checks_fail=0 req_fail=0
+os warm vus=200 rps=1995 p95=111.95 p99=131.93 checks_fail=0 req_fail=0
+os octane-v7-W8 vus=200 rps=2041 p95=109.56 p99=115.41 checks_fail=0 req_fail=0
+os warm vus=200 rps=2029 p95=114.51 p99=281.10 checks_fail=0 req_fail=0
+os octane-v7-W16 vus=200 rps=2117 p95=107.75 p99=116.99 checks_fail=0 req_fail=0
+pg warm vus=100 rps=10883 p95=40.45 p99=56.01 checks_fail=0 req_fail=0
+pg hyperf-orig-W12 vus=100 rps=9782 p95=16.43 p99=23.94 checks_fail=0 req_fail=0
+os warm vus=200 rps=3505 p95=100.29 p99=118.59 checks_fail=0 req_fail=0
+os hyperf-orig-W12 vus=200 rps=3550 p95=129.96 p99=180.06 checks_fail=0 req_fail=0
+pg warm vus=100 rps=14671 p95=15.30 p99=18.24 checks_fail=0 req_fail=0
+pg hyperf-best-W4 vus=100 rps=9535 p95=12.39 p99=19.14 checks_fail=6 req_fail=6
+os warm vus=200 rps=4352 p95=75.31 p99=83.13 checks_fail=0 req_fail=0
+os hyperf-best-W4 vus=200 rps=4127 p95=68.57 p99=77.01 checks_fail=0 req_fail=0
+pg warm vus=100 rps=10457 p95=13.86 p99=19.59 checks_fail=0 req_fail=0
+pg hyperf-best-W8 vus=100 rps=12987 p95=11.26 p99=16.47 checks_fail=0 req_fail=0
+os warm vus=200 rps=4372 p95=85.58 p99=116.45 checks_fail=0 req_fail=0
+os hyperf-best-W8 vus=200 rps=4464 p95=73.41 p99=97.07 checks_fail=0 req_fail=0
+os warm vus=200 rps=4327 p95=76.69 p99=91.98 checks_fail=0 req_fail=0
+os hyperf-best-W8-osconc25 vus=200 rps=4161 p95=101.58 p99=131.67 checks_fail=0 req_fail=0
+pg warm vus=100 rps=2836 p95=47.39 p99=79.58 checks_fail=0 req_fail=0
+pg sffpm-orig-W48 vus=100 rps=3024 p95=43.87 p99=49.84 checks_fail=0 req_fail=0
+os warm vus=200 rps=1463 p95=158.43 p99=164.68 checks_fail=0 req_fail=0
+os sffpm-orig-W48 vus=200 rps=1479 p95=159.15 p99=165.46 checks_fail=0 req_fail=0
+pg warm vus=100 rps=4265 p95=26.40 p99=32.06 checks_fail=0 req_fail=0
+pg sfrr-orig-W24 vus=100 rps=4479 p95=25.76 p99=28.11 checks_fail=0 req_fail=0
+os warm vus=200 rps=2333 p95=89.16 p99=386.23 checks_fail=0 req_fail=0
+os sfrr-orig-W24 vus=200 rps=2386 p95=97.80 p99=106.95 checks_fail=0 req_fail=0
+pg warm vus=100 rps=2786 p95=49.84 p99=81.69 checks_fail=0 req_fail=0
+pg sffpm-jit-W48 vus=100 rps=3000 p95=44.87 p99=52.75 checks_fail=0 req_fail=0
+os warm vus=200 rps=1431 p95=155.25 p99=169.16 checks_fail=0 req_fail=0
+os sffpm-jit-W48 vus=200 rps=1462 p95=156.79 p99=163.28 checks_fail=0 req_fail=0
+pg warm vus=100 rps=34210 p95=7.74 p99=13.96 checks_fail=273799 req_fail=273799
+os warm vus=200 rps=34661 p95=14.29 p99=22.99 checks_fail=277414 req_fail=277414
+pg warm vus=100 rps=3535 p95=36.15 p99=41.76 checks_fail=0 req_fail=0
+pg sffpm-preload-W48 vus=100 rps=3642 p95=35.82 p99=39.62 checks_fail=0 req_fail=0
+os warm vus=200 rps=1653 p95=136.83 p99=143.84 checks_fail=0 req_fail=0
+os sffpm-preload-W48 vus=200 rps=1683 p95=138.20 p99=143.88 checks_fail=0 req_fail=0
+pg warm vus=100 rps=3729 p95=36.70 p99=44.64 checks_fail=0 req_fail=0
+pg sffpm-preload-emul-W48 vus=100 rps=3841 p95=35.19 p99=42.56 checks_fail=0 req_fail=0
+pg warm vus=100 rps=3913 p95=27.84 p99=29.65 checks_fail=0 req_fail=0
+pg sffpm-best-W12 vus=100 rps=3960 p95=26.68 p99=28.06 checks_fail=0 req_fail=0
+os warm vus=200 rps=1664 p95=122.55 p99=125.28 checks_fail=0 req_fail=0
+os sffpm-best-W12 vus=200 rps=1685 p95=121.99 p99=123.78 checks_fail=0 req_fail=0
+pg warm vus=100 rps=3819 p95=29.82 p99=34.20 checks_fail=0 req_fail=0
+pg sffpm-best-W24 vus=100 rps=3883 p95=29.03 p99=32.18 checks_fail=0 req_fail=0
+os warm vus=200 rps=1660 p95=127.72 p99=133.59 checks_fail=0 req_fail=0
+os sffpm-best-W24 vus=200 rps=1688 p95=126.91 p99=131.71 checks_fail=0 req_fail=0
+pg warm vus=100 rps=875 p95=4.23 p99=5.50 checks_fail=0 req_fail=0
+pg sffpm-best-keepalive-W12 vus=100 rps=2092 p95=3.95 p99=5.08 checks_fail=0 req_fail=0
+os warm vus=200 rps=361 p95=10.09 p99=12.14 checks_fail=0 req_fail=0
+os sffpm-best-keepalive-W12 vus=200 rps=990 p95=9.95 p99=12.26 checks_fail=137 req_fail=137
+pg warm vus=100 rps=3964 p95=40.43 p99=94.49 checks_fail=0 req_fail=0
+pg sfrr-jit-W24 vus=100 rps=4870 p95=23.89 p99=26.07 checks_fail=0 req_fail=0
+os warm vus=200 rps=2278 p95=109.24 p99=391.50 checks_fail=0 req_fail=0
+os sfrr-jit-W24 vus=200 rps=2399 p95=111.41 p99=128.19 checks_fail=0 req_fail=0
+pg warm vus=100 rps=4339 p95=37.00 p99=99.76 checks_fail=0 req_fail=0
+pg sfrr-jit-emul-W24 vus=100 rps=5317 p95=22.31 p99=24.61 checks_fail=0 req_fail=0
+pg warm vus=100 rps=5107 p95=21.18 p99=43.86 checks_fail=0 req_fail=0
+pg sfrr-jit-emul-W8 vus=100 rps=5166 p95=25.90 p99=34.16 checks_fail=0 req_fail=0
+os warm vus=200 rps=2385 p95=86.62 p99=183.96 checks_fail=0 req_fail=0
+os sfrr-jit-emul-W8 vus=200 rps=2441 p95=98.29 p99=120.82 checks_fail=0 req_fail=0
+pg warm vus=100 rps=4834 p95=24.41 p99=57.72 checks_fail=0 req_fail=0
+pg sfrr-jit-emul-W12 vus=100 rps=5123 p95=23.27 p99=37.38 checks_fail=0 req_fail=0
+os warm vus=200 rps=2392 p95=87.03 p99=249.06 checks_fail=0 req_fail=0
+os sfrr-jit-emul-W12 vus=200 rps=2455 p95=100.94 p99=111.40 checks_fail=0 req_fail=0
+=== FINAL ROUND (layout v3) 18:33
+pg warm vus=100 rps=2079 p95=63.03 p99=72.82 checks_fail=0 req_fail=0
+pg F-octane-orig-W12 vus=100 rps=2118 p95=61.46 p99=67.85 checks_fail=0 req_fail=0
+os warm vus=200 rps=1206 p95=205.08 p99=230.82 checks_fail=0 req_fail=0
+os F-octane-orig-W12 vus=200 rps=1222 p95=201.19 p99=218.81 checks_fail=0 req_fail=0
+pg warm vus=100 rps=5733 p95=18.79 p99=22.22 checks_fail=0 req_fail=0
+pg F-octane-best-W8 vus=100 rps=5985 p95=18.35 p99=21.15 checks_fail=0 req_fail=0
+os warm vus=200 rps=2071 p95=113.74 p99=251.49 checks_fail=0 req_fail=0
+os F-octane-best-W16 vus=200 rps=2153 p95=108.13 p99=117.97 checks_fail=0 req_fail=0
+pg warm vus=100 rps=10888 p95=22.97 p99=32.13 checks_fail=0 req_fail=0
+pg F-hyperf-orig-W12 vus=100 rps=10477 p95=18.90 p99=29.30 checks_fail=0 req_fail=0
+os warm vus=200 rps=2622 p95=178.01 p99=192.44 checks_fail=0 req_fail=0
+os F-hyperf-orig-W12 vus=200 rps=3440 p95=136.09 p99=172.88 checks_fail=0 req_fail=0
+pg warm vus=100 rps=11086 p95=15.70 p99=22.91 checks_fail=0 req_fail=0
+pg F-hyperf-best-W8 vus=100 rps=12653 p95=10.48 p99=15.33 checks_fail=0 req_fail=0
+os warm vus=200 rps=3230 p95=95.95 p99=108.23 checks_fail=0 req_fail=0
+os F-hyperf-best-W8 vus=200 rps=4265 p95=71.23 p99=92.89 checks_fail=0 req_fail=0
+pg warm vus=100 rps=2888 p95=45.81 p99=76.23 checks_fail=0 req_fail=0
+pg F-sffpm-orig-W48 vus=100 rps=3033 p95=43.36 p99=49.39 checks_fail=0 req_fail=0
+os warm vus=200 rps=1454 p95=153.70 p99=167.09 checks_fail=0 req_fail=0
+os F-sffpm-orig-W48 vus=200 rps=1487 p95=155.47 p99=161.17 checks_fail=0 req_fail=0
+pg warm vus=100 rps=3829 p95=28.42 p99=30.04 checks_fail=0 req_fail=0
+pg F-sffpm-best-W12 vus=100 rps=3873 p95=27.30 p99=28.73 checks_fail=0 req_fail=0
+os warm vus=200 rps=1672 p95=128.50 p99=135.59 checks_fail=0 req_fail=0
+os F-sffpm-best-W24 vus=200 rps=1698 p95=126.38 p99=130.95 checks_fail=0 req_fail=0
+pg warm vus=100 rps=4269 p95=26.78 p99=50.47 checks_fail=0 req_fail=0
+pg F-sfrr-orig-W24 vus=100 rps=4479 p95=25.75 p99=28.06 checks_fail=0 req_fail=0
+os warm vus=200 rps=2331 p95=89.36 p99=340.43 checks_fail=0 req_fail=0
+os F-sfrr-orig-W24 vus=200 rps=2395 p95=97.49 p99=107.33 checks_fail=0 req_fail=0
+pg warm vus=100 rps=4322 p95=37.24 p99=91.65 checks_fail=0 req_fail=0
+pg F-sfrr-best-W24 vus=100 rps=5320 p95=22.35 p99=24.79 checks_fail=0 req_fail=0
+os warm vus=200 rps=2171 p95=118.88 p99=481.74 checks_fail=0 req_fail=0
+os F-sfrr-best-W12 vus=200 rps=2496 p95=93.62 p99=115.59 checks_fail=0 req_fail=0
+=== RESOURCE ROUND (layout v3, CPU%/memory from cgroups: memory.current - inactive_file)
+idle R-hyperf-best-W8 app:cpu=0% mem_avg=33MiB mem_max=33MiB
+pg R-hyperf-best-W8 app:cpu=322% mem_avg=45MiB mem_max=48MiB db:cpu=195% mem_avg=121MiB mem_max=144MiB
+idle R-octane-orig-W12 app:cpu=1% mem_avg=339MiB mem_max=339MiB
+pg R-octane-orig-W12 app:cpu=397% mem_avg=380MiB mem_max=381MiB db:cpu=50% mem_avg=98MiB mem_max=98MiB
+idle R-octane-orig-W12 app:cpu=0% mem_avg=380MiB mem_max=380MiB
+os R-octane-orig-W12 app:cpu=398% mem_avg=459MiB mem_max=463MiB db:cpu=56% mem_avg=2596MiB mem_max=2596MiB
+idle R-octane-best-W8 app:cpu=0% mem_avg=175MiB mem_max=176MiB
+pg R-octane-best-W8 app:cpu=399% mem_avg=156MiB mem_max=185MiB db:cpu=77% mem_avg=89MiB mem_max=90MiB
+idle R-octane-best-W16 app:cpu=0% mem_avg=211MiB mem_max=211MiB
+os R-octane-best-W16 app:cpu=400% mem_avg=232MiB mem_max=233MiB db:cpu=94% mem_avg=2596MiB mem_max=2597MiB
+idle R-hyperf-orig-W12 app:cpu=0% mem_avg=48MiB mem_max=48MiB
+pg R-hyperf-orig-W12 app:cpu=372% mem_avg=67MiB mem_max=73MiB db:cpu=231% mem_avg=202MiB mem_max=240MiB
+idle R-hyperf-orig-W12 app:cpu=1% mem_avg=62MiB mem_max=62MiB
+os R-hyperf-orig-W12 app:cpu=400% mem_avg=81MiB mem_max=88MiB db:cpu=161% mem_avg=2597MiB mem_max=2598MiB
+idle R-hyperf-best-W8 app:cpu=0% mem_avg=45MiB mem_max=45MiB
+pg R-hyperf-best-W8 app:cpu=330% mem_avg=59MiB mem_max=62MiB db:cpu=199% mem_avg=187MiB mem_max=212MiB
+idle R-hyperf-best-W8 app:cpu=0% mem_avg=53MiB mem_max=53MiB
+os R-hyperf-best-W8 app:cpu=387% mem_avg=79MiB mem_max=93MiB db:cpu=205% mem_avg=2597MiB mem_max=2597MiB
+idle R-sffpm-orig-W48 app:cpu=0% mem_avg=39MiB mem_max=40MiB
+pg R-sffpm-orig-W48 app:cpu=400% mem_avg=84MiB mem_max=85MiB db:cpu=74% mem_avg=165MiB mem_max=166MiB
+idle R-sffpm-orig-W48 app:cpu=0% mem_avg=83MiB mem_max=83MiB
+os R-sffpm-orig-W48 app:cpu=400% mem_avg=127MiB mem_max=128MiB db:cpu=68% mem_avg=2593MiB mem_max=2594MiB
+idle R-sffpm-best-W12 app:cpu=0% mem_avg=32MiB mem_max=32MiB
+pg R-sffpm-best-W12 app:cpu=400% mem_avg=43MiB mem_max=45MiB db:cpu=54% mem_avg=97MiB mem_max=97MiB
+idle R-sffpm-best-W24 app:cpu=0% mem_avg=35MiB mem_max=36MiB
+os R-sffpm-best-W24 app:cpu=400% mem_avg=82MiB mem_max=82MiB db:cpu=77% mem_avg=2593MiB mem_max=2594MiB
+idle R-sfrr-orig-W24 app:cpu=0% mem_avg=396MiB mem_max=397MiB
+pg R-sfrr-orig-W24 app:cpu=398% mem_avg=488MiB mem_max=502MiB db:cpu=107% mem_avg=120MiB mem_max=120MiB
+idle R-sfrr-orig-W24 app:cpu=0% mem_avg=488MiB mem_max=488MiB
+os R-sfrr-orig-W24 app:cpu=397% mem_avg=607MiB mem_max=621MiB db:cpu=101% mem_avg=2593MiB mem_max=2594MiB
+idle R-sfrr-best-W24 app:cpu=0% mem_avg=462MiB mem_max=463MiB
+pg R-sfrr-best-W24 app:cpu=396% mem_avg=644MiB mem_max=650MiB db:cpu=80% mem_avg=119MiB mem_max=120MiB
+idle R-sfrr-best-W12 app:cpu=0% mem_avg=241MiB mem_max=242MiB
+os R-sfrr-best-W12 app:cpu=395% mem_avg=431MiB mem_max=435MiB db:cpu=117% mem_avg=2593MiB mem_max=2594MiB
+idle R2-hyperf-best-W8 app:cpu=0% mem_avg=45MiB mem_max=45MiB
+pg R2-hyperf-best-W8 app:cpu=355% mem_avg=60MiB mem_max=62MiB db:cpu=216% mem_avg=188MiB mem_max=199MiB
+idle R3-hyperf-best-W8 app:cpu=0% mem_avg=55MiB mem_max=55MiB
+pg R3-hyperf-best-W8 app:cpu=333% mem_avg=59MiB mem_max=62MiB db:cpu=201% mem_avg=187MiB mem_max=216MiB
+idle R-hyperf-best-mr200k-W8 app:cpu=0% mem_avg=45MiB mem_max=45MiB
+pg R-hyperf-best-mr200k-W8 app:cpu=394% mem_avg=69MiB mem_max=71MiB db:cpu=237% mem_avg=199MiB mem_max=199MiB
+idle R-hyperf-best-mr200k-W8 app:cpu=0% mem_avg=65MiB mem_max=65MiB
+os R-hyperf-best-mr200k-W8 app:cpu=400% mem_avg=97MiB mem_max=98MiB db:cpu=208% mem_avg=2594MiB mem_max=2594MiB
+idle R-hyperf-best-mr200k-W8 app:cpu=0% mem_avg=44MiB mem_max=45MiB
+pg R-hyperf-best-mr200k-W8 app:cpu=394% mem_avg=70MiB mem_max=72MiB db:cpu=237% mem_avg=224MiB mem_max=224MiB
+idle R-hyperf-best-mr200k-W8 app:cpu=1% mem_avg=66MiB mem_max=66MiB
+os R-hyperf-best-mr200k-W8 app:cpu=400% mem_avg=96MiB mem_max=97MiB db:cpu=206% mem_avg=2594MiB mem_max=2595MiB
+idle R-octane-best-mr200k-W8 app:cpu=0% mem_avg=175MiB mem_max=175MiB
+pg R-octane-best-mr200k-W8 app:cpu=399% mem_avg=185MiB mem_max=186MiB db:cpu=77% mem_avg=90MiB mem_max=90MiB
+idle R-octane-best-mr200k-W16 app:cpu=1% mem_avg=206MiB mem_max=206MiB
+os R-octane-best-mr200k-W16 app:cpu=400% mem_avg=230MiB mem_max=231MiB db:cpu=95% mem_avg=2593MiB mem_max=2594MiB
+idle R-sfrr-best-mr200k-W24 app:cpu=0% mem_avg=462MiB mem_max=462MiB
+pg R-sfrr-best-mr200k-W24 app:cpu=396% mem_avg=644MiB mem_max=651MiB db:cpu=80% mem_avg=119MiB mem_max=119MiB
+idle R-sfrr-best-mr200k-W12 app:cpu=0% mem_avg=241MiB mem_max=241MiB
+os R-sfrr-best-mr200k-W12 app:cpu=395% mem_avg=431MiB mem_max=434MiB db:cpu=119% mem_avg=2593MiB mem_max=2594MiB
+idle R-sffpm-best-mr200k-W12 app:cpu=0% mem_avg=31MiB mem_max=31MiB
+pg R-sffpm-best-mr200k-W12 app:cpu=400% mem_avg=43MiB mem_max=44MiB db:cpu=54% mem_avg=97MiB mem_max=97MiB
+idle R-sffpm-best-mr200k-W24 app:cpu=0% mem_avg=35MiB mem_max=35MiB
+os R-sffpm-best-mr200k-W24 app:cpu=400% mem_avg=83MiB mem_max=84MiB db:cpu=76% mem_avg=2593MiB mem_max=2594MiB
+idle R-hyperf-final-W6 app:cpu=0% mem_avg=42MiB mem_max=42MiB
+pg R-hyperf-final-W6 app:cpu=393% mem_avg=63MiB mem_max=64MiB db:cpu=237% mem_avg=186MiB mem_max=186MiB
+idle R-hyperf-final-W6 app:cpu=1% mem_avg=61MiB mem_max=61MiB
+os R-hyperf-final-W6 app:cpu=400% mem_avg=90MiB mem_max=92MiB db:cpu=208% mem_avg=2594MiB mem_max=2594MiB
+idle R-hyperf-final-W8 app:cpu=0% mem_avg=45MiB mem_max=45MiB
+pg R-hyperf-final-W8 app:cpu=395% mem_avg=72MiB mem_max=74MiB db:cpu=234% mem_avg=207MiB mem_max=207MiB
+idle R-hyperf-final-W8 app:cpu=1% mem_avg=68MiB mem_max=68MiB
+os R-hyperf-final-W8 app:cpu=400% mem_avg=101MiB mem_max=103MiB db:cpu=208% mem_avg=2594MiB mem_max=2594MiB
+idle R-hyperf-final-W12 app:cpu=1% mem_avg=52MiB mem_max=52MiB
+pg R-hyperf-final-W12 app:cpu=396% mem_avg=95MiB mem_max=110MiB db:cpu=242% mem_avg=246MiB mem_max=246MiB
+idle R-hyperf-final-W12 app:cpu=24% mem_avg=87MiB mem_max=100MiB
+os R-hyperf-final-W12 app:cpu=400% mem_avg=113MiB mem_max=115MiB db:cpu=209% mem_avg=2594MiB mem_max=2595MiB

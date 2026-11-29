@@ -36,7 +36,9 @@ return [
         Constant::OPTION_OPEN_TCP_NODELAY => true,
         Constant::OPTION_MAX_COROUTINE => 100000,
         Constant::OPTION_OPEN_HTTP2_PROTOCOL => true,
-        Constant::OPTION_MAX_REQUEST => 10000,
+        // Recycling a worker every 10k requests meant a restart every ~6 s per worker at 12k RPS; the old
+        // worker waits for the exit timeout (pool timers keep its loop alive) and is killed. 200k: +30% DB RPS.
+        Constant::OPTION_MAX_REQUEST => (int) env('SWOOLE_MAX_REQUEST', 200000),
         Constant::OPTION_SOCKET_BUFFER_SIZE => 8 * 1024 * 1024,
         Constant::OPTION_BUFFER_OUTPUT_SIZE => 8 * 1024 * 1024,
     ],

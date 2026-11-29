@@ -41,7 +41,16 @@ return [
     */
 
     'server' => 'swoole',
-    'swoole' => ['options' => ['enable_coroutine' => false, 'hook_flags' => 0, 'reactor_num' => 4]],
+    // clear_opcache=false: by default Octane calls opcache_reset() in every worker on start, which
+    // leaves OPcache in "restart_pending" forever while other workers are busy (only ~65 scripts cached).
+    'swoole' => [
+        'clear_opcache' => false,
+        'options' => ['enable_coroutine' => false, 'hook_flags' => 0, 'reactor_num' => 4],
+    ],
+
+    // `--task-workers=0` reaches StartCommand as the string "0" and `?:` turns it into "auto"
+    // (one task worker per CPU). A numeric 0 here really disables them.
+    'task_workers' => 0,
 
     /*
     |--------------------------------------------------------------------------
@@ -73,10 +82,11 @@ return [
             EnsureUploadedFilesCanBeMoved::class,
         ],
 
+        // The stock lists contain ~35 listeners (mail, queue, session, auth, view, Inertia,
+        // Livewire, Scout...). This API needs only config, routing, validation, database,
+        // cache and logging; App\Octane\PrepareSandbox runs exactly those (see its LISTENERS).
         RequestReceived::class => [
-            ...Octane::prepareApplicationForNextOperation(),
-            ...Octane::prepareApplicationForNextRequest(),
-            //
+            \App\Octane\PrepareSandbox::class,
         ],
 
         RequestHandled::class => [
@@ -139,6 +149,12 @@ return [
 
     'warm' => [
         ...Octane::defaultServicesToWarm(),
+        // Stateless app services: resolve once in the base app, otherwise every request's
+        // sandbox clone builds them again via Reflection and drops them afterwards.
+        \App\Application\Ports\In\CreateProductUseCaseInterface::class,
+        \App\Application\Ports\In\GetProductUseCaseInterface::class,
+        \App\Application\Ports\In\SearchProductsUseCaseInterface::class,
+        \App\Application\Ports\Out\ProductRepositoryInterface::class,
     ],
 
     'flush' => [
