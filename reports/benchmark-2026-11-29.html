@@ -15,7 +15,7 @@
     --ink: #172033; --text: #2b3445; --muted: #667085; --faint: #98a2b3;
     --line: #e3e7ee; --soft: #f5f7fa; --soft2: #eef2f7;
     --before: #c4cad4;
-    --hyperf: #0e8a7e; --octane: #e0533d; --rr: #7357c7; --fpm: #3b6fb6;
+    --hyperf: #0e8a7e; --octane: #e0533d; --octrr: #c98a12; --rr: #7357c7; --fpm: #3b6fb6;
     --good: #1f7a3a; --goodbg: #e5f3e8; --warn: #a8501b; --warnbg: #fbefe6; --info: #2c5fa8; --infobg: #e8f0fb;
   }
   * { box-sizing: border-box; }
@@ -49,17 +49,17 @@
   .key li b { color: #fff; }
 
   /* project cards */
-  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-bottom: 6mm; }
+  .cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.5mm; margin-bottom: 6mm; }
   .pcard { border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 5px; padding: 3mm 3.2mm; break-inside: avoid; }
   .pcard .name { font-weight: 700; color: var(--ink); font-size: 9.6pt; }
   .pcard .rank { float: right; font-size: 7.5pt; color: #fff; background: var(--c); border-radius: 9px; padding: 0.2mm 2mm; }
   .pcard .sub { font-size: 7.6pt; color: var(--muted); margin-bottom: 2mm; }
   .pcard .metric { margin-top: 1.8mm; }
   .pcard .metric .l { font-size: 7.4pt; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
-  .pcard .metric .v { font-size: 13pt; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .pcard .metric .v { font-size: 11.5pt; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
   .pcard .metric .v small { font-size: 8pt; font-weight: 400; color: var(--muted); }
   .pcard .metric .d { font-size: 7.8pt; color: var(--good); font-weight: 600; }
-  .c-hyperf { --c: var(--hyperf); } .c-octane { --c: var(--octane); } .c-rr { --c: var(--rr); } .c-fpm { --c: var(--fpm); }
+  .c-hyperf { --c: var(--hyperf); } .c-octane { --c: var(--octane); } .c-octrr { --c: var(--octrr); } .c-rr { --c: var(--rr); } .c-fpm { --c: var(--fpm); }
 
   .toc { columns: 2; column-gap: 8mm; font-size: 8.8pt; border-top: 1px solid var(--line); padding-top: 3mm; }
   .toc div { break-inside: avoid; padding: 0.6mm 0; display: flex; }
@@ -137,15 +137,19 @@
 <div class="key">
   <h4>Главное</h4>
   <ol>
-    <li><b>Laravel Octane был последним из-за настроек, а не из-за Swoole или Laravel.</b> После исправлений он второй в обоих тестах:
-      6 090 RPS на БД (×2,9) и 3 011 на поиске (×2,5).</li>
-    <li><b>Hyperf — лидер с большим отрывом:</b> 19 075 RPS на БД и 6 489 на поиске. На БД он упирается уже не в PHP, а в 2 ядра PostgreSQL.</li>
+    <li><b>Hyperf — лидер с большим отрывом:</b> 19 075 RPS на БД, 6 489 на поиске через SDK и 9 131 через native HTTP client.
+      Он упирается уже не в PHP, а в выделенные 2 ядра PostgreSQL и OpenSearch.</li>
+    <li><b>Symfony RoadRunner — второй после установки <code>ext-protobuf</code>.</b> RoadRunner передаёт каждый запрос в PHP в формате protobuf;
+      без расширения его разбирает библиотека на чистом PHP. Одно расширение дало +29–41%: 7 266 RPS на БД.</li>
+    <li><b>Laravel Octane был последним из-за настроек, а не из-за Swoole или Laravel.</b> После исправлений — 6 207 RPS на БД (×2,9)
+      и 3 026 на поиске (×2,5).</li>
+    <li><b>Octane на RoadRunner</b> — новый проект с тем же кодом — в 1,6 раза медленнее Octane на Swoole (3 925 против 6 207 на БД)
+      и требует ~1 ГиБ памяти: внутри процесса Laravel стоит одинаково, разница в модели воркеров RoadRunner.</li>
     <li><b>Самые дорогие находки:</b> валидатор Laravel/Hyperf на поиске (−25…30% RPS), middleware метрик Hyperf даже при выключенных
-      метриках (−20%, на время тестов закомментирован), сброс OPcache и лишние task-воркеры в Octane.</li>
-    <li><b>Native HTTP client вместо OpenSearch SDK</b> — второй эндпоинт поиска с тем же ответом — ускоряет поиск во всех проектах на 34–53%.
-      Hyperf с ним выдаёт 9 131 RPS и упирается уже в 2 ядра OpenSearch.</li>
-    <li><b>PHP-FPM последний в обоих тестах</b>, даже после OPcache preload: долгоживущие воркеры выигрывают у модели «процесс на запрос».</li>
-    <li><b>По памяти</b> экономнее всех Hyperf и FPM (до 84 МиБ под нагрузкой), RoadRunner расходует больше всех (до 650 МиБ).</li>
+      метриках (−20%, на время тестов закомментирован), сброс OPcache и лишние task-воркеры в Octane, отсутствие <code>ext-protobuf</code> у RoadRunner.</li>
+    <li><b>Native HTTP client вместо OpenSearch SDK</b> — второй эндпоинт поиска с тем же ответом — ускоряет поиск во всех проектах на 29–53%.</li>
+    <li><b>PHP-FPM последний</b> (на БД вровень с Octane на RoadRunner) и вместе с Hyperf самый экономный по памяти — до 84 МиБ под нагрузкой.
+      RoadRunner-проекты расходуют больше всех: до 0,8 ГиБ (Symfony) и 1,5 ГиБ (Octane).</li>
   </ol>
 </div>
 
@@ -153,20 +157,25 @@
   <div class="pcard c-hyperf"><span class="rank">1</span><div class="name">Hyperf</div><div class="sub">Swoole, корутины</div>
     <div class="metric"><div class="l">БД, RPS</div><div class="v">19 075 <small>было 10 014</small></div><div class="d">+90%</div></div>
     <div class="metric"><div class="l">Поиск, OpenSearch SDK</div><div class="v">6 489 <small>было 3 562</small></div><div class="d">+82%</div></div>
-    <div class="metric"><div class="l">Поиск, native HTTP client</div><div class="v">9 131</div><div class="d">+41% к SDK</div></div></div>
-  <div class="pcard c-octane"><span class="rank">2</span><div class="name">Laravel Octane</div><div class="sub">Swoole, синхронные воркеры</div>
-    <div class="metric"><div class="l">БД, RPS</div><div class="v">6 090 <small>было 2 111</small></div><div class="d">+188%</div></div>
-    <div class="metric"><div class="l">Поиск, OpenSearch SDK</div><div class="v">3 011 <small>было 1 221</small></div><div class="d">+147%</div></div>
-    <div class="metric"><div class="l">Поиск, native HTTP client</div><div class="v">3 919</div><div class="d">+34% к SDK</div></div></div>
-  <div class="pcard c-rr"><span class="rank">3</span><div class="name">Symfony RoadRunner</div><div class="sub">Go-сервер + PHP-воркеры</div>
-    <div class="metric"><div class="l">БД, RPS</div><div class="v">5 342 <small>было 4 504</small></div><div class="d">+19%</div></div>
-    <div class="metric"><div class="l">Поиск, OpenSearch SDK</div><div class="v">2 517 <small>было 2 403</small></div><div class="d">+5%</div></div>
-    <div class="metric"><div class="l">Поиск, native HTTP client</div><div class="v">3 400</div><div class="d">+35% к SDK</div></div></div>
-  <div class="pcard c-fpm"><span class="rank">4</span><div class="name">Symfony PHP-FPM</div><div class="sub">nginx + php-fpm</div>
+    <div class="metric"><div class="l">Поиск, native HTTP client</div><div class="v">9 131 <small>p95 35,6 мс</small></div><div class="d">+41% к SDK</div></div></div>
+  <div class="pcard c-rr"><span class="rank">2</span><div class="name">Symfony RoadRunner</div><div class="sub">Go-сервер + PHP-воркеры</div>
+    <div class="metric"><div class="l">БД, RPS</div><div class="v">7 266 <small>было 4 504</small></div><div class="d">+61%</div></div>
+    <div class="metric"><div class="l">Поиск, OpenSearch SDK</div><div class="v">3 236 <small>было 2 403</small></div><div class="d">+35%</div></div>
+    <div class="metric"><div class="l">Поиск, native HTTP client</div><div class="v">4 178 <small>p95 58,3 мс</small></div><div class="d">+29% к SDK</div></div></div>
+  <div class="pcard c-octane"><span class="rank">3</span><div class="name">Laravel Octane</div><div class="sub">Swoole, синхронные воркеры</div>
+    <div class="metric"><div class="l">БД, RPS</div><div class="v">6 207 <small>было 2 111</small></div><div class="d">+194%</div></div>
+    <div class="metric"><div class="l">Поиск, OpenSearch SDK</div><div class="v">3 026 <small>было 1 221</small></div><div class="d">+148%</div></div>
+    <div class="metric"><div class="l">Поиск, native HTTP client</div><div class="v">4 027 <small>p95 55,9 мс</small></div><div class="d">+33% к SDK</div></div></div>
+  <div class="pcard c-octrr"><span class="rank">4</span><div class="name">Octane + RoadRunner</div><div class="sub">новый проект</div>
+    <div class="metric"><div class="l">БД, RPS</div><div class="v">3 925 <small>было 3 510*</small></div><div class="d">+12%</div></div>
+    <div class="metric"><div class="l">Поиск, OpenSearch SDK</div><div class="v">2 183 <small>было 2 006*</small></div><div class="d">+9%</div></div>
+    <div class="metric"><div class="l">Поиск, native HTTP client</div><div class="v">2 919 <small>p95 76,0 мс</small></div><div class="d">+34% к SDK</div></div></div>
+  <div class="pcard c-fpm"><span class="rank">5</span><div class="name">Symfony PHP-FPM</div><div class="sub">nginx + php-fpm</div>
     <div class="metric"><div class="l">БД, RPS</div><div class="v">3 875 <small>было 3 038</small></div><div class="d">+28%</div></div>
     <div class="metric"><div class="l">Поиск, OpenSearch SDK</div><div class="v">1 702 <small>было 1 489</small></div><div class="d">+14%</div></div>
-    <div class="metric"><div class="l">Поиск, native HTTP client</div><div class="v">2 603</div><div class="d">+53% к SDK</div></div></div>
+    <div class="metric"><div class="l">Поиск, native HTTP client</div><div class="v">2 603 <small>p95 79,1 мс</small></div><div class="d">+53% к SDK</div></div></div>
 </div>
+<p class="small muted">* У Octane + RoadRunner «было» — штатный воркер Octane с PSR-7 при всех оптимизациях приложения из Octane на Swoole (раздел 8).</p>
 
 <div class="toc">
   <div><span class="n">1</span>Итоги</div>
@@ -175,11 +184,12 @@
   <div><span class="n">4</span>Оптимизации, общие для всех проектов</div>
   <div><span class="n">5</span>Поиск: OpenSearch SDK и native HTTP client</div>
   <div><span class="n">6</span>Hyperf</div>
-  <div><span class="n">7</span>Laravel Octane</div>
-  <div><span class="n">8</span>Symfony RoadRunner</div>
-  <div><span class="n">9</span>Symfony PHP-FPM</div>
-  <div><span class="n">10</span>Проверка корректности</div>
-  <div><span class="n">11</span>Что учесть при переносе на прод</div>
+  <div><span class="n">7</span>Laravel Octane (Swoole)</div>
+  <div><span class="n">8</span>Laravel Octane + RoadRunner</div>
+  <div><span class="n">9</span>Symfony RoadRunner</div>
+  <div><span class="n">10</span>Symfony PHP-FPM</div>
+  <div><span class="n">11</span>Проверка корректности</div>
+  <div><span class="n">12</span>Что учесть при переносе на прод</div>
   <div><span class="n">А</span>Приложение: история итераций</div>
   <div><span class="n">Б</span>Приложение: изменённые файлы</div>
 </div>
@@ -194,8 +204,9 @@
     <h4>PostgreSQL: чтение товара по UUID</h4>
     <div class="sub">100 VU · 30 с · RPS</div>
     <div class="row c-hyperf"><div class="lbl"><i></i>Hyperf</div><div class="bars"><div class="bar b" style="width:40.1%"><span>10 014</span></div><div class="bar a" style="width:76.3%"><span>19 075</span></div></div></div>
-    <div class="row c-octane"><div class="lbl"><i></i>Octane</div><div class="bars"><div class="bar b" style="width:8.4%"><span>2 111</span></div><div class="bar a" style="width:24.4%"><span>6 090</span></div></div></div>
-    <div class="row c-rr"><div class="lbl"><i></i>RoadRunner</div><div class="bars"><div class="bar b" style="width:18.0%"><span>4 504</span></div><div class="bar a" style="width:21.4%"><span>5 342</span></div></div></div>
+    <div class="row c-rr"><div class="lbl"><i></i>Symfony RR</div><div class="bars"><div class="bar b" style="width:18.0%"><span>4 504</span></div><div class="bar a" style="width:29.1%"><span>7 266</span></div></div></div>
+    <div class="row c-octane"><div class="lbl"><i></i>Octane</div><div class="bars"><div class="bar b" style="width:8.4%"><span>2 111</span></div><div class="bar a" style="width:24.8%"><span>6 207</span></div></div></div>
+    <div class="row c-octrr"><div class="lbl"><i></i>Octane + RR</div><div class="bars"><div class="bar b" style="width:14.0%"><span>3 510</span></div><div class="bar a" style="width:15.7%"><span>3 925</span></div></div></div>
     <div class="row c-fpm"><div class="lbl"><i></i>PHP-FPM</div><div class="bars"><div class="bar b" style="width:12.2%"><span>3 038</span></div><div class="bar a" style="width:15.5%"><span>3 875</span></div></div></div>
     <div class="legend"><i style="background:var(--before)"></i>до<i style="background:#5a6476"></i>после (цвет проекта)</div>
   </div>
@@ -203,8 +214,9 @@
     <h4>OpenSearch: поиск, 20 товаров в ответе</h4>
     <div class="sub">200 VU · 45 с · RPS · OpenSearch SDK и native HTTP client</div>
     <div class="row c-hyperf"><div class="lbl"><i></i>Hyperf</div><div class="bars"><div class="bar b" style="width:29.7%"><span>3 562</span></div><div class="bar a" style="width:54.1%"><span>6 489</span></div><div class="bar nat" style="width:76.1%"><span>9 131</span></div></div></div>
-    <div class="row c-octane"><div class="lbl"><i></i>Octane</div><div class="bars"><div class="bar b" style="width:10.2%"><span>1 221</span></div><div class="bar a" style="width:25.1%"><span>3 011</span></div><div class="bar nat" style="width:32.7%"><span>3 919</span></div></div></div>
-    <div class="row c-rr"><div class="lbl"><i></i>RoadRunner</div><div class="bars"><div class="bar b" style="width:20.0%"><span>2 403</span></div><div class="bar a" style="width:21.0%"><span>2 517</span></div><div class="bar nat" style="width:28.3%"><span>3 400</span></div></div></div>
+    <div class="row c-rr"><div class="lbl"><i></i>Symfony RR</div><div class="bars"><div class="bar b" style="width:20.0%"><span>2 403</span></div><div class="bar a" style="width:27.0%"><span>3 236</span></div><div class="bar nat" style="width:34.8%"><span>4 178</span></div></div></div>
+    <div class="row c-octane"><div class="lbl"><i></i>Octane</div><div class="bars"><div class="bar b" style="width:10.2%"><span>1 221</span></div><div class="bar a" style="width:25.2%"><span>3 026</span></div><div class="bar nat" style="width:33.6%"><span>4 027</span></div></div></div>
+    <div class="row c-octrr"><div class="lbl"><i></i>Octane + RR</div><div class="bars"><div class="bar b" style="width:16.7%"><span>2 006</span></div><div class="bar a" style="width:18.2%"><span>2 183</span></div><div class="bar nat" style="width:24.3%"><span>2 919</span></div></div></div>
     <div class="row c-fpm"><div class="lbl"><i></i>PHP-FPM</div><div class="bars"><div class="bar b" style="width:12.4%"><span>1 489</span></div><div class="bar a" style="width:14.2%"><span>1 702</span></div><div class="bar nat" style="width:21.7%"><span>2 603</span></div></div></div>
     <div class="legend"><i style="background:var(--before)"></i>до, SDK<i style="background:#5a6476"></i>после, OpenSearch SDK<i style="background:repeating-linear-gradient(135deg,#5a6476 0 1.2mm,#b9bfca 1.2mm 1.8mm)"></i>после, native HTTP client</div>
   </div>
@@ -212,22 +224,25 @@
 
 <table>
   <thead><tr><th>Проект</th><th class="n">БД до</th><th class="n">БД после</th><th class="n">Прирост</th><th class="n">p95 БД, мс</th>
-  <th class="n">Поиск до<br>SDK</th><th class="n">Поиск после<br>OpenSearch SDK</th><th class="n">Прирост</th><th class="n">p95, мс</th><th class="n">Поиск<br>native HTTP client</th><th class="n">к SDK</th></tr></thead>
+  <th class="n">Поиск до<br>SDK</th><th class="n">Поиск после<br>OpenSearch SDK</th><th class="n">Прирост</th><th class="n">p95 SDK, мс</th><th class="n">Поиск<br>native HTTP client</th><th class="n">к SDK</th><th class="n">p95 native, мс</th></tr></thead>
   <tbody>
-    <tr class="c-hyperf"><td><span class="dot"></span><b>Hyperf</b></td><td class="n">10 014</td><td class="n"><b>19 075</b></td><td class="n up">+90%</td><td class="n">17,7 → 11,7</td><td class="n">3 562</td><td class="n"><b>6 489</b></td><td class="n up">+82%</td><td class="n">137 → 52</td><td class="n"><b>9 131</b></td><td class="n up">+41%</td></tr>
-    <tr class="c-octane"><td><span class="dot"></span><b>Laravel Octane</b></td><td class="n">2 111</td><td class="n"><b>6 090</b></td><td class="n up">+188%</td><td class="n">61,4 → 18,2</td><td class="n">1 221</td><td class="n"><b>3 011</b></td><td class="n up">+147%</td><td class="n">200 → 75</td><td class="n"><b>3 919</b></td><td class="n up">+34%</td></tr>
-    <tr class="c-rr"><td><span class="dot"></span><b>Symfony RoadRunner</b></td><td class="n">4 504</td><td class="n"><b>5 342</b></td><td class="n up">+19%</td><td class="n">25,6 → 22,2</td><td class="n">2 403</td><td class="n"><b>2 517</b></td><td class="n up">+5%</td><td class="n">98 → 91</td><td class="n"><b>3 400</b></td><td class="n up">+35%</td></tr>
-    <tr class="c-fpm"><td><span class="dot"></span><b>Symfony PHP-FPM</b></td><td class="n">3 038</td><td class="n"><b>3 875</b></td><td class="n up">+28%</td><td class="n">43,1 → 27,3</td><td class="n">1 489</td><td class="n"><b>1 702</b></td><td class="n up">+14%</td><td class="n">153 → 126</td><td class="n"><b>2 603</b></td><td class="n up">+53%</td></tr>
+    <tr class="c-hyperf"><td><span class="dot"></span><b>Hyperf</b></td><td class="n">10 014</td><td class="n"><b>19 075</b></td><td class="n up">+90%</td><td class="n">17,7 → 11,7</td><td class="n">3 562</td><td class="n"><b>6 489</b></td><td class="n up">+82%</td><td class="n">137 → 52</td><td class="n"><b>9 131</b></td><td class="n up">+41%</td><td class="n">35,6</td></tr>
+    <tr class="c-rr"><td><span class="dot"></span><b>Symfony RoadRunner</b></td><td class="n">4 504</td><td class="n"><b>7 266</b></td><td class="n up">+61%</td><td class="n">25,6 → 18,6</td><td class="n">2 403</td><td class="n"><b>3 236</b></td><td class="n up">+35%</td><td class="n">98 → 68</td><td class="n"><b>4 178</b></td><td class="n up">+29%</td><td class="n">58,3</td></tr>
+    <tr class="c-octane"><td><span class="dot"></span><b>Laravel Octane</b></td><td class="n">2 111</td><td class="n"><b>6 207</b></td><td class="n up">+194%</td><td class="n">61,4 → 17,7</td><td class="n">1 221</td><td class="n"><b>3 026</b></td><td class="n up">+148%</td><td class="n">200 → 74</td><td class="n"><b>4 027</b></td><td class="n up">+33%</td><td class="n">55,9</td></tr>
+    <tr class="c-octrr"><td><span class="dot"></span><b>Octane + RoadRunner*</b></td><td class="n">3 510</td><td class="n"><b>3 925</b></td><td class="n up">+12%</td><td class="n">31,7 → 28,4</td><td class="n">2 006</td><td class="n"><b>2 183</b></td><td class="n up">+9%</td><td class="n">138 → 110</td><td class="n"><b>2 919</b></td><td class="n up">+34%</td><td class="n">76,0</td></tr>
+    <tr class="c-fpm"><td><span class="dot"></span><b>Symfony PHP-FPM</b></td><td class="n">3 038</td><td class="n"><b>3 875</b></td><td class="n up">+28%</td><td class="n">43,1 → 27,3</td><td class="n">1 489</td><td class="n"><b>1 702</b></td><td class="n up">+14%</td><td class="n">153 → 126</td><td class="n"><b>2 603</b></td><td class="n up">+53%</td><td class="n">79,1</td></tr>
   </tbody>
 </table>
-<p class="small muted">Воркеры «до» — из compose-файлов проектов: Octane 12, Hyperf 12, RoadRunner 24, FPM 48. Воркеры «после» подобраны под 4 выделенных потока:
-Hyperf 8, Octane 8 (БД) и 16 (поиск), RoadRunner 24 и 12, FPM 12 и 24; для native HTTP client — Hyperf 8 (пул 16), Octane 12, RoadRunner 24, FPM 12.
-«К SDK» — прирост native HTTP client относительно OpenSearch SDK, измеренный в одной серии на одних и тех же образах (раздел 5).</p>
+<p class="small muted">Воркеры «до» — из compose-файлов проектов: Octane 12, Hyperf 12, RoadRunner 24, FPM 48. Воркеры «после» подобраны под 4 выделенных потока
+(БД / поиск SDK / native): Hyperf 8 / 8 / 8 (пул 16), Symfony RR 8 / 24 / 24, Octane 8 / 16 / 12, Octane + RR 16 / 24 / 24, FPM 12 / 24 / 12.
+* У Octane + RoadRunner «до» — штатный воркер Octane с PSR-7 при всех оптимизациях приложения. «К SDK» — прирост native HTTP client
+относительно OpenSearch SDK. Symfony RR, Octane и Octane + RR измерены в одной финальной серии; Hyperf и FPM — в предыдущих сериях на тех же ядрах.</p>
 
 <div class="two">
   <div class="note info"><b>Почему Octane был последним</b>
     Сброс OPcache при старте каждого воркера (в кеше оставалось ~65 файлов из ~735), лишний task-воркер на каждый CPU, отсутствие JIT,
-    ~35 listener'ов и 9 middleware, которые Laravel собирал через контейнер на каждый запрос, и тяжёлый валидатор на поиске. Подробно — раздел 7.</div>
+    ~35 listener'ов и 9 middleware, которые Laravel собирал через контейнер на каждый запрос, и тяжёлый валидатор на поиске. Подробно — раздел 7.
+    Symfony RoadRunner обогнал Octane после установки <code>ext-protobuf</code> (раздел 9).</div>
   <div class="note info"><b>Почему на БД отрыв Hyperf больше, чем на поиске</b>
     На чтении по id почти вся работа — сам фреймворк: Hyperf ~195 мкс CPU на запрос, Octane ~660 мкс. На поиске добавляется ~500 мкс общего для всех кода
     (клиент OpenSearch, разбор JSON, сборка 20 товаров), и соотношение сжимается: ~615 против ~1 330 мкс.</div>
@@ -302,30 +317,35 @@ Hyperf 8, Octane 8 (БД) и 16 (поиск), RoadRunner 24 и 12, FPM 12 и 24;
     <th class="n">Память в покое</th><th class="n">Память, пик</th><th class="n">CPU БД / поиска</th></tr></thead>
   <tbody>
     <tr class="c-hyperf"><td rowspan="2"><span class="dot"></span>Hyperf до</td><td>БД</td><td class="n">12</td><td class="n">10 014</td><td class="n">372%</td><td class="n">2 692</td><td class="n">48 МиБ</td><td class="n">73 МиБ</td><td class="n">231%</td></tr>
-    <tr><td>поиск</td><td class="n">12</td><td class="n">3 562</td><td class="n">400%</td><td class="n">891</td><td class="n">62 МиБ</td><td class="n">88 МиБ</td><td class="n">161%</td></tr>
+    <tr class=""><td>поиск</td><td class="n">12</td><td class="n">3 562</td><td class="n">400%</td><td class="n">891</td><td class="n">62 МиБ</td><td class="n">88 МиБ</td><td class="n">161%</td></tr>
     <tr class="hl c-hyperf"><td rowspan="2"><span class="dot"></span>Hyperf после</td><td>БД</td><td class="n">8</td><td class="n">19 075</td><td class="n">373%</td><td class="n">5 114</td><td class="n">42 МиБ</td><td class="n">57 МиБ</td><td class="n">279%</td></tr>
     <tr class="hl"><td>поиск</td><td class="n">8</td><td class="n">6 489</td><td class="n">398%</td><td class="n">1 630</td><td class="n">55 МиБ</td><td class="n">84 МиБ</td><td class="n">302%</td></tr>
+    <tr class="sep c-rr"><td rowspan="2"><span class="dot"></span>Symfony RR до</td><td>БД</td><td class="n">24</td><td class="n">4 504</td><td class="n">398%</td><td class="n">1 132</td><td class="n">396 МиБ</td><td class="n">502 МиБ</td><td class="n">107%</td></tr>
+    <tr class=""><td>поиск</td><td class="n">24</td><td class="n">2 403</td><td class="n">397%</td><td class="n">605</td><td class="n">488 МиБ</td><td class="n">621 МиБ</td><td class="n">101%</td></tr>
+    <tr class="hl c-rr"><td rowspan="2"><span class="dot"></span>Symfony RR после</td><td>БД</td><td class="n">8</td><td class="n">7 266</td><td class="n">389%</td><td class="n">1 868</td><td class="n">167 МиБ</td><td class="n">220 МиБ</td><td class="n">102%</td></tr>
+    <tr class="hl"><td>поиск</td><td class="n">24</td><td class="n">3 236</td><td class="n">397%</td><td class="n">815</td><td class="n">582 МиБ</td><td class="n">798 МиБ</td><td class="n">144%</td></tr>
     <tr class="sep c-octane"><td rowspan="2"><span class="dot"></span>Octane до</td><td>БД</td><td class="n">12</td><td class="n">2 111</td><td class="n">397%</td><td class="n">532</td><td class="n">339 МиБ</td><td class="n">381 МиБ</td><td class="n">50%</td></tr>
-    <tr><td>поиск</td><td class="n">12</td><td class="n">1 221</td><td class="n">398%</td><td class="n">307</td><td class="n">380 МиБ</td><td class="n">463 МиБ</td><td class="n">56%</td></tr>
-    <tr class="hl c-octane"><td rowspan="2"><span class="dot"></span>Octane после</td><td>БД</td><td class="n">8</td><td class="n">6 090</td><td class="n">399%</td><td class="n">1 526</td><td class="n">173 МиБ</td><td class="n">181 МиБ</td><td class="n">82%</td></tr>
-    <tr class="hl"><td>поиск</td><td class="n">16</td><td class="n">3 011</td><td class="n">399%</td><td class="n">755</td><td class="n">227 МиБ</td><td class="n">242 МиБ</td><td class="n">130%</td></tr>
-    <tr class="sep c-rr"><td rowspan="2"><span class="dot"></span>RoadRunner до</td><td>БД</td><td class="n">24</td><td class="n">4 504</td><td class="n">398%</td><td class="n">1 132</td><td class="n">396 МиБ</td><td class="n">502 МиБ</td><td class="n">107%</td></tr>
-    <tr><td>поиск</td><td class="n">24</td><td class="n">2 403</td><td class="n">397%</td><td class="n">605</td><td class="n">488 МиБ</td><td class="n">621 МиБ</td><td class="n">101%</td></tr>
-    <tr class="hl c-rr"><td rowspan="2"><span class="dot"></span>RoadRunner после</td><td>БД</td><td class="n">24</td><td class="n">5 342</td><td class="n">396%</td><td class="n">1 349</td><td class="n">462 МиБ</td><td class="n">650 МиБ</td><td class="n">80%</td></tr>
-    <tr class="hl"><td>поиск</td><td class="n">12</td><td class="n">2 517</td><td class="n">395%</td><td class="n">637</td><td class="n">241 МиБ</td><td class="n">435 МиБ</td><td class="n">117%</td></tr>
+    <tr class=""><td>поиск</td><td class="n">12</td><td class="n">1 221</td><td class="n">398%</td><td class="n">307</td><td class="n">380 МиБ</td><td class="n">463 МиБ</td><td class="n">56%</td></tr>
+    <tr class="hl c-octane"><td rowspan="2"><span class="dot"></span>Octane после</td><td>БД</td><td class="n">8</td><td class="n">6 207</td><td class="n">399%</td><td class="n">1 556</td><td class="n">173 МиБ</td><td class="n">181 МиБ</td><td class="n">82%</td></tr>
+    <tr class="hl"><td>поиск</td><td class="n">16</td><td class="n">3 026</td><td class="n">400%</td><td class="n">757</td><td class="n">226 МиБ</td><td class="n">242 МиБ</td><td class="n">130%</td></tr>
+    <tr class="sep c-octrr"><td rowspan="2"><span class="dot"></span>Octane + RR до*</td><td>БД</td><td class="n">16</td><td class="n">3 510</td><td class="n">395%</td><td class="n">889</td><td class="n">516 МиБ</td><td class="n">978 МиБ</td><td class="n">53%</td></tr>
+    <tr class=""><td>поиск</td><td class="n">16</td><td class="n">2 006</td><td class="n">398%</td><td class="n">504</td><td class="n">970 МиБ</td><td class="n">1 072 МиБ</td><td class="n">95%</td></tr>
+    <tr class="hl c-octrr"><td rowspan="2"><span class="dot"></span>Octane + RR после</td><td>БД</td><td class="n">16</td><td class="n">3 925</td><td class="n">395%</td><td class="n">994</td><td class="n">512 МиБ</td><td class="n">967 МиБ</td><td class="n">59%</td></tr>
+    <tr class="hl"><td>поиск</td><td class="n">24</td><td class="n">2 183</td><td class="n">398%</td><td class="n">548</td><td class="n">1 392 МиБ</td><td class="n">1 556 МиБ</td><td class="n">102%</td></tr>
     <tr class="sep c-fpm"><td rowspan="2"><span class="dot"></span>PHP-FPM до</td><td>БД</td><td class="n">48</td><td class="n">3 038</td><td class="n">400%</td><td class="n">760</td><td class="n">39 МиБ</td><td class="n">85 МиБ</td><td class="n">74%</td></tr>
-    <tr><td>поиск</td><td class="n">48</td><td class="n">1 489</td><td class="n">400%</td><td class="n">372</td><td class="n">83 МиБ</td><td class="n">128 МиБ</td><td class="n">68%</td></tr>
+    <tr class=""><td>поиск</td><td class="n">48</td><td class="n">1 489</td><td class="n">400%</td><td class="n">372</td><td class="n">83 МиБ</td><td class="n">128 МиБ</td><td class="n">68%</td></tr>
     <tr class="hl c-fpm"><td rowspan="2"><span class="dot"></span>PHP-FPM после</td><td>БД</td><td class="n">12</td><td class="n">3 875</td><td class="n">400%</td><td class="n">969</td><td class="n">32 МиБ</td><td class="n">45 МиБ</td><td class="n">54%</td></tr>
     <tr class="hl"><td>поиск</td><td class="n">24</td><td class="n">1 702</td><td class="n">400%</td><td class="n">426</td><td class="n">35 МиБ</td><td class="n">82 МиБ</td><td class="n">77%</td></tr>
   </tbody>
 </table>
+<p class="small muted">* Octane + RR «до» — штатный PSR-7-воркер Octane. Поиск в этой таблице — через OpenSearch SDK; ресурсы native HTTP client — в разделе 5.</p>
 
 <div class="two">
 <div>
 <h4>CPU</h4>
 <ul>
-  <li><b>«RPS на поток»</b> — сколько полезной работы фреймворк делает на единицу CPU. БД: Hyperf 5 114, Octane 1 526, RoadRunner 1 349, FPM 969.
-    Поиск: 1 630, 755, 637 и 426.</li>
+  <li><b>«RPS на поток»</b> — сколько полезной работы фреймворк делает на единицу CPU. БД: Hyperf 5 114, Symfony RR 1 868, Octane 1 556, Octane + RR 994, FPM 969.
+    Поиск: 1 630, 815, 757, 548 и 426.</li>
   <li>Исходный Octane давал всего 532 RPS на поток — в 1,4 раза меньше FPM и в 5 раз меньше Hyperf.</li>
   <li><b>PostgreSQL на запрос стал тратить почти вдвое меньше CPU</b> благодаря эмуляции prepared statements: ~24% на 1 000 RPS у всех проектов → 13–15%.</li>
 </ul>
@@ -335,8 +355,8 @@ Hyperf 8, Octane 8 (БД) и 16 (поиск), RoadRunner 24 и 12, FPM 12 и 24;
 <ul>
   <li><b>Hyperf и PHP-FPM — самые экономные:</b> 45–84 МиБ под нагрузкой. Hyperf обслуживает сотни запросов восемью воркерами на корутинах;
     FPM форкает воркеры от master-процесса, и с preload код лежит в общих страницах.</li>
-  <li><b>RoadRunner — самый затратный:</b> 435–650 МиБ. Каждый воркер — отдельный PHP-процесс (<code>exec</code>, без copy-on-write) с полным ядром Symfony;
-    память растёт почти линейно с числом воркеров.</li>
+  <li><b>RoadRunner — самый затратный:</b> каждый воркер — отдельный PHP-процесс (<code>exec</code>, без copy-on-write) со своим OPcache и полностью загруженным фреймворком;
+    память растёт линейно с числом воркеров. Symfony RR — 220 МиБ на 8 воркерах и ~800 на 24, Octane + RR — ~1 ГиБ на 16 и 1,5 ГиБ на 24.</li>
   <li><b>Octane после оптимизации расходует вдвое меньше:</b> 381–463 → 181–242 МиБ, в основном за счёт отключения лишних task-воркеров.</li>
 </ul>
 </div>
@@ -431,6 +451,8 @@ Hyperf 8, Octane 8 (БД) и 16 (поиск), RoadRunner 24 и 12, FPM 12 и 24;
       Под <code>SWOOLE_HOOK_ALL</code> сокет не блокирует другие корутины.</td><td><code>NativeOpenSearchProductSearchFactory</code>, <code>NativeProductSearchController</code></td></tr>
     <tr class="c-octane"><td><span class="dot"></span>Laravel Octane</td><td>Один клиент на воркер; адаптер — singleton, прогрет в <code>octane.warm</code>.</td>
       <td><code>AppServiceProvider</code> (contextual binding), <code>NativeProductSearchController</code></td></tr>
+    <tr class="c-octrr"><td><span class="dot"></span>Octane + RoadRunner</td><td>Как в Octane на Swoole: один клиент на воркер, адаптер прогрет в <code>octane.warm</code>.</td>
+      <td>тот же код, что у Octane</td></tr>
     <tr class="c-rr"><td><span class="dot"></span>Symfony RoadRunner</td><td>Один клиент на воркер: сервисы живут между запросами.</td><td><code>config/services.yaml</code>, <code>ProductController::nativeSearch</code></td></tr>
     <tr class="c-fpm"><td><span class="dot"></span>Symfony PHP-FPM</td><td>Persistent-сокет (<code>STREAM_CLIENT_PERSISTENT</code>): живёт между запросами одного FPM-процесса, прокси nginx не нужен.</td>
       <td><code>config/services.yaml</code>, <code>ProductController::nativeSearch</code></td></tr>
@@ -443,24 +465,28 @@ Hyperf 8, Octane 8 (БД) и 16 (поиск), RoadRunner 24 и 12, FPM 12 и 24;
 это безопасно только для идемпотентных запросов, как поиск.</div>
 
 <h3>Результаты</h3>
-<p>Обе версии поиска измерены в одной серии на одних и тех же образах; для native HTTP client число воркеров подобрано отдельно.</p>
+<p>Обе версии поиска каждого проекта измерены в одной серии на одних и тех же образах; для native HTTP client число воркеров подобрано отдельно.
+Symfony RR, Octane и Octane + RR — из финальной серии после их последних оптимизаций.</p>
 <table>
-  <thead><tr><th>Проект</th><th class="n">OpenSearch SDK</th><th class="n">native HTTP client</th><th class="n">Прирост</th><th class="n">p95, мс</th>
+  <thead><tr><th>Проект</th><th class="n">OpenSearch SDK</th><th class="n">native HTTP client</th><th class="n">Прирост</th><th class="n">p95, мс<br>SDK → native</th><th class="n">p99, мс<br>SDK → native</th>
     <th class="n">CPU на запрос</th><th class="n">CPU прил.</th><th class="n">CPU OpenSearch</th><th class="n">Память, пик</th></tr></thead>
   <tbody>
-    <tr class="c-hyperf"><td><span class="dot"></span>Hyperf, W8</td><td class="n">6 494</td><td class="n"><b>9 131</b></td><td class="n up">+41%</td><td class="n">49 → 36</td><td class="n">616 → 429 мкс</td><td class="n">398% → 392%</td><td class="n">303% → <b>356%</b></td><td class="n">80 → 62 МиБ</td></tr>
-    <tr class="c-octane"><td><span class="dot"></span>Laravel Octane, W16 → W12</td><td class="n">2 920</td><td class="n"><b>3 919</b></td><td class="n up">+34%</td><td class="n">77 → 58</td><td class="n">1 370 → 1 016 мкс</td><td class="n">399% → 398%</td><td class="n">128% → 158%</td><td class="n">242 → 206 МиБ</td></tr>
-    <tr class="c-rr"><td><span class="dot"></span>Symfony RoadRunner, W12 → W24</td><td class="n">2 521</td><td class="n"><b>3 400</b></td><td class="n up">+35%</td><td class="n">90 → 65</td><td class="n">1 567 → 1 165 мкс</td><td class="n">395% → 396%</td><td class="n">115% → 148%</td><td class="n">438 → 684 МиБ</td></tr>
-    <tr class="c-fpm"><td><span class="dot"></span>Symfony PHP-FPM, W24 → W12</td><td class="n">1 703</td><td class="n"><b>2 603</b></td><td class="n up">+53%</td><td class="n">125 → 79</td><td class="n">2 349 → 1 529 мкс</td><td class="n">400% → 398%</td><td class="n">76% → 110%</td><td class="n">68 → 48 МиБ</td></tr>
+    <tr class="c-hyperf"><td><span class="dot"></span>Hyperf, W8</td><td class="n">6 494</td><td class="n"><b>9 131</b></td><td class="n up">+41%</td><td class="n">49,1 → 35,6</td><td class="n">52,0 → 44,4</td><td class="n">616 → 429 мкс</td><td class="n">398% → 392%</td><td class="n">303% → <b>356%</b></td><td class="n">80 → 62 МиБ</td></tr>
+    <tr class="c-rr"><td><span class="dot"></span>Symfony RoadRunner, W24</td><td class="n">3 236</td><td class="n"><b>4 178</b></td><td class="n up">+29%</td><td class="n">67,7 → 58,3</td><td class="n">71,3 → 65,2</td><td class="n">1 227 → 945 мкс</td><td class="n">397% → 395%</td><td class="n">144% → 180%</td><td class="n">798 → 788 МиБ</td></tr>
+    <tr class="c-octane"><td><span class="dot"></span>Laravel Octane, W16 → W12</td><td class="n">3 026</td><td class="n"><b>4 027</b></td><td class="n up">+33%</td><td class="n">73,8 → 55,9</td><td class="n">81,1 → 60,3</td><td class="n">1 322 → 988 мкс</td><td class="n">400% → 398%</td><td class="n">130% → 168%</td><td class="n">242 → 207 МиБ</td></tr>
+    <tr class="c-octrr"><td><span class="dot"></span>Octane + RoadRunner, W24</td><td class="n">2 183</td><td class="n"><b>2 919</b></td><td class="n up">+34%</td><td class="n">110,1 → 76,0</td><td class="n">119,6 → 82,8</td><td class="n">1 823 → 1 360 мкс</td><td class="n">398% → 397%</td><td class="n">102% → 132%</td><td class="n">1 556 → 1 434 МиБ</td></tr>
+    <tr class="c-fpm"><td><span class="dot"></span>Symfony PHP-FPM, W24 → W12</td><td class="n">1 703</td><td class="n"><b>2 603</b></td><td class="n up">+53%</td><td class="n">125,4 → 79,1</td><td class="n">130,0 → 81,3</td><td class="n">2 349 → 1 529 мкс</td><td class="n">400% → 398%</td><td class="n">76% → 110%</td><td class="n">68 → 48 МиБ</td></tr>
   </tbody>
 </table>
 <ul>
+  <li><b>Время ответа</b> при 200 одновременных пользователях снизилось вместе с CPU: p95 на 14–37% (Hyperf 49 → 36 мс, FPM 125 → 79 мс), p99 — на 9–39%.</li>
   <li><b>Выигрыш на запрос — 190–820 мкс CPU.</b> Больше всего у PHP-FPM: кроме SDK и Guzzle исчезли новый curl-хендл на каждый запрос и прокси nginx —
     persistent-сокет переживает запросы FPM-процесса.</li>
   <li><b>Hyperf упирается в OpenSearch:</b> тот загружен на 356% из 400% при 392% у приложения. 9 131 RPS — предел двух ядер OpenSearch на этом стенде, а не PHP.</li>
-  <li><b>Порядок проектов не изменился:</b> Hyperf, Octane, RoadRunner, FPM. При этом PHP-FPM с native HTTP client (2 603) быстрее RoadRunner с OpenSearch SDK (2 521).</li>
-  <li>Подбор воркеров: Hyperf — пул 8 / 16 соединений: 9 016 / 9 131 RPS, 12 воркеров — 9 252; Octane 8 / 12 / 16 — 3 888 / 3 919 / 3 837;
-    RoadRunner 8 / 12 / 24 — 3 152 / 3 206 / 3 400; FPM 12 / 24 / 48 — 2 603 / 2 586 / 2 581.</li>
+  <li><b>Порядок проектов</b> тот же, что и с SDK: Hyperf, Symfony RoadRunner, Octane, Octane + RoadRunner, FPM.</li>
+  <li>Подбор воркеров: Hyperf — пул 8 / 16 соединений: 9 016 / 9 131 RPS, 12 воркеров — 9 252; Symfony RR 8 / 12 / 24 — 3 981 / 4 146 / 4 178;
+    Octane 8 / 12 / 16 — 3 888 / 3 919 / 3 837 (до отключения <code>FlushLocaleState</code>); Octane + RR 8 / 16 / 24 — 2 760 / 2 750 / 2 919;
+    FPM 12 / 24 / 48 — 2 603 / 2 586 / 2 581.</li>
 </ul>
 <div class="note warn"><b>Чем платим за скорость</b>
 Native HTTP client умеет ровно то, что нужно этому API: <code>http://</code> без TLS и авторизации, без ретраев (кроме повторной отправки на закрытом соединении),
@@ -501,7 +527,7 @@ Native HTTP client умеет ровно то, что нужно этому API:
 <p><code>MetricMiddleware</code> на каждом запросе создаёт <code>Timer</code>, а <code>Timer::end()</code> вызывает <code>make(MetricFactoryInterface::class)</code>.
 <code>make()</code> в Hyperf не берёт готовый объект, а каждый раз заново собирает фабрику через DI-контейнер — в том числе для драйвера <code>noop</code>.
 На время тестов middleware закомментирован в <code>config/autoload/middlewares.php</code>, а отдельный процесс метрик не запускается при <code>noop</code>.
-Если метрики вернуть, вернётся и эта цена (раздел 11).</p>
+Если метрики вернуть, вернётся и эта цена (раздел 12).</p>
 
 <h3>Где тратится CPU на поиске</h3>
 <p>Путь запроса замерялся по частям внутри корутины (один поток, 3 000 итераций после прогрева):</p>
@@ -546,11 +572,11 @@ Native HTTP client умеет ровно то, что нужно этому API:
 
 <!-- ============================ 6. OCTANE ============================ -->
 <section class="pb c-octane">
-<div class="phead"><h2><span class="num">7</span>Laravel Octane</h2><span class="stack">Swoole · синхронные воркеры · sandbox-клон приложения на запрос</span></div>
+<div class="phead"><h2><span class="num">7</span>Laravel Octane (Swoole)</h2><span class="stack">Swoole · синхронные воркеры · sandbox-клон приложения на запрос</span></div>
 <div class="summary">
-  <div><div class="l">БД, RPS</div><div class="v">2 111 → 6 090</div><div class="d">×2,9</div></div>
-  <div><div class="l">Поиск, RPS</div><div class="v">1 221 → 3 011</div><div class="d">×2,5</div></div>
-  <div><div class="l">p95 БД / поиск</div><div class="v">18,2 / 75 мс</div><div class="d">было 61,4 / 200</div></div>
+  <div><div class="l">БД, RPS</div><div class="v">2 111 → 6 207</div><div class="d">×2,9</div></div>
+  <div><div class="l">Поиск SDK / native</div><div class="v">3 026 / 4 027</div><div class="d">было 1 221 (×2,5)</div></div>
+  <div><div class="l">p95 БД / поиск</div><div class="v">17,7 / 74 мс</div><div class="d">было 61,4 / 200</div></div>
   <div><div class="l">Память, пик</div><div class="v">181–242 МиБ</div><div class="d">было 381–463</div></div>
 </div>
 
@@ -566,6 +592,7 @@ Native HTTP client умеет ровно то, что нужно этому API:
     <tr><td>Валидация поиска без валидатора Laravel</td><td><code>app/…/Request/SearchProductsQuery.php</code></td><td><span class="tag pos">поиск +25%</span></td></tr>
     <tr><td>Официальный PHP 8.4.28, Swoole из PECL</td><td><code>Dockerfile</code></td><td><span class="tag pos">БД +3%, поиск +7%</span></td></tr>
     <tr><td>Guzzle 7 вместо 8 (как в Symfony)</td><td><code>composer.json</code>, <code>composer.lock</code></td><td><span class="tag pos">поиск +4–5%</span></td></tr>
+    <tr><td>Локаль не сбрасывается на каждом запросе (<code>FlushLocaleState</code> убран: API локаль не меняет, а сброс вызывал пересчёт локали Carbon)</td><td><code>app/Octane/PrepareSandbox.php</code></td><td><span class="tag pos">−7% CPU внутри процесса, БД +2%</span></td></tr>
   </tbody>
 </table>
 
@@ -582,7 +609,7 @@ Native HTTP client умеет ровно то, что нужно этому API:
 
 <h3>Listener'ы и middleware на каждый запрос</h3>
 <p>Стандартный <code>RequestReceived</code> содержит ~35 listener'ов (почта, очереди, сессии, auth, view, Livewire, Scout…), и диспетчер событий
-резолвит каждый через контейнер на каждом запросе. JSON API нужно 19 из них. Класс <code>PrepareSandbox</code> создаёт их один раз на воркер и вызывает по очереди.
+резолвит каждый через контейнер на каждом запросе. JSON API нужно 18 из них. Класс <code>PrepareSandbox</code> создаёт их один раз на воркер и вызывает по очереди.
 Из глобальных middleware убраны <code>TrustProxies</code>, <code>HandleCors</code>, <code>PreventRequestsDuringMaintenance</code>,
 <code>InvokeDeferredCallbacks</code> и <code>SubstituteBindings</code>; <code>TrimStrings</code> и <code>ConvertEmptyStringsToNull</code> оставлены — они влияют на поведение API.</p>
 <div class="note warn"><b>CORS</b>Если API вызывают из браузера с другого домена, <code>HandleCors</code> нужно вернуть — это стоит несколько процентов.</div>
@@ -625,7 +652,8 @@ Native HTTP client умеет ровно то, что нужно этому API:
     <tr class="hl"><td>Итоговый образ из проекта (= E)</td><td class="n">6 090</td><td class="n">18,2</td><td class="n">3 011</td><td class="n">75,2</td></tr>
   </tbody>
 </table>
-<p class="small muted">Подбор воркеров для E: поиск 12 → 2 984, 16 → 2 996, 24 → 3 008 RPS (лучший p95 на 16); БД 6 → 5 925, 8 → 6 116, 12 → 5 886.
+<p class="small muted">После вариантов A–E исключён ещё <code>FlushLocaleState</code>: итог — <b>6 207</b> RPS на БД, <b>3 026</b> на поиске SDK и <b>4 027</b> с native HTTP client.
+Подбор воркеров для E: поиск 12 → 2 984, 16 → 2 996, 24 → 3 008 RPS (лучший p95 на 16); БД 6 → 5 925, 8 → 6 116, 12 → 5 886.
 Для БД нужно 2 воркера на поток, для поиска 4: Octane синхронный и ждёт ответа OpenSearch.</p>
 
 <div class="note info"><b>Насколько это честно по отношению к остальным</b>
@@ -641,34 +669,101 @@ Native HTTP client умеет ровно то, что нужно этому API:
 </ul>
 </section>
 
-<!-- ============================ 7. RR ============================ -->
-<section class="pb c-rr">
-<div class="phead"><h2><span class="num">8</span>Symfony RoadRunner</h2><span class="stack">Go HTTP-сервер · PHP-воркеры через pipe · PSR-7</span></div>
+<!-- ============================ 8. OCTANE RR ============================ -->
+<section class="pb c-octrr">
+<div class="phead"><h2><span class="num">8</span>Laravel Octane + RoadRunner</h2><span class="stack">новый проект <code>laravel-octane-rr</code> · Go-сервер · PHP-воркеры через pipe</span></div>
 <div class="summary">
-  <div><div class="l">БД, RPS</div><div class="v">4 504 → 5 342</div><div class="d">+19%</div></div>
-  <div><div class="l">Поиск, RPS</div><div class="v">2 403 → 2 517</div><div class="d">+5%</div></div>
-  <div><div class="l">p95 БД / поиск</div><div class="v">22,2 / 91 мс</div><div class="d">было 25,6 / 98</div></div>
-  <div><div class="l">Память, пик</div><div class="v">435–650 МиБ</div><div class="d">12–24 воркера</div></div>
+  <div><div class="l">БД, RPS</div><div class="v">3 510 → 3 925</div><div class="d">+12% к штатному воркеру</div></div>
+  <div><div class="l">Поиск SDK / native</div><div class="v">2 183 / 2 919</div><div class="d">было 2 006 / 2 516</div></div>
+  <div><div class="l">p95 БД / поиск</div><div class="v">28,4 / 110 мс</div><div class="d">native: 76 мс</div></div>
+  <div><div class="l">Память, пик</div><div class="v">0,97–1,56 ГиБ</div><div class="d">16–24 воркера</div></div>
+</div>
+<p>Копия проекта <code>laravel-octane</code> с тем же кодом и всеми его оптимизациями (OPcache без сброса, JIT, урезанные listener'ы и middleware,
+singleton'ы, эмуляция prepare, валидация поиска, native HTTP client), но HTTP обслуживает RoadRunner: <code>octane:start --server=roadrunner</code>.</p>
+<table>
+  <thead><tr><th>Что сделано</th><th>Где</th><th>Эффект</th></tr></thead>
+  <tbody>
+    <tr><td>Официальный PHP 8.4.28 + <code>ext-protobuf</code> + бинарник <code>rr</code>; без <code>ext-swoole</code></td><td><code>Dockerfile</code>, <code>composer.json</code> (<code>spiral/roadrunner-http</code>, <code>-cli</code>)</td><td><span class="tag neu">база</span></td></tr>
+    <tr><td>Воркер без PSR-7: <code>DirectRoadRunnerClient</code> строит запрос Laravel прямо из запроса RoadRunner и отвечает через <code>HttpWorker::respond()</code></td><td><code>bin/roadrunner-worker</code>, <code>app/Octane/RoadRunner/DirectRoadRunnerClient.php</code></td><td><span class="tag pos">БД +7%</span></td></tr>
+    <tr><td>Локаль не сбрасывается на каждом запросе (как в Octane на Swoole)</td><td><code>app/Octane/PrepareSandbox.php</code></td><td><span class="tag pos">−7% CPU внутри процесса</span></td></tr>
+    <tr><td>Autoloader в режиме <code>classmap-authoritative</code></td><td>—</td><td><span class="tag neu">без эффекта, не внесено</span></td></tr>
+  </tbody>
+</table>
+<p><b>Штатный воркер Octane</b> гоняет запрос через двойную конвертацию: RoadRunner → protobuf → PSR-7 (Diactoros) → HttpFoundation → запрос Laravel, а ответ — обратно
+в PSR-7. <code>DirectRoadRunnerClient</code> делает то же, что <code>PSR7Worker</code> + <code>HttpFoundationFactory</code> (серверные переменные, URI через тот же
+<code>Laminas\Diactoros\Uri</code>, заголовки, cookies, тело, загрузки), но без промежуточных объектов. Штатный воркер включается
+<code>OCTANE_ROADRUNNER_COMMAND=vendor/bin/roadrunner-worker</code>.</p>
+
+<h3>Почему Octane на RoadRunner медленнее, чем на Swoole</h3>
+<table>
+  <thead><tr><th>Замер</th><th class="n">Octane + Swoole</th><th class="n">Octane + RoadRunner</th></tr></thead>
+  <tbody>
+    <tr><td>Цикл <code>Laravel\Octane\Worker::handle</code> внутри процесса, БД / поиск</td><td class="n">342 / 731 мкс</td><td class="n">343 / 724 мкс</td></tr>
+    <tr><td>Под нагрузкой: весь CPU приложения на один запрос БД</td><td class="n">~650 мкс</td><td class="n">~1 000 мкс</td></tr>
+    <tr><td>Число воркеров 4 / 6 / 8 / 16, БД</td><td class="n">—</td><td class="n">3 496 / 3 603 / 3 625 / 3 716</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Внутри процесса Laravel и Octane стоят <b>одинаково</b> в обоих проектах — разница целиком в обвязке вокруг: передаче запроса между Go-процессом
+    и PHP-воркером (goridge через pipe, protobuf), самом Go-сервере (~13% CPU) и модели процессов.</li>
+  <li>Число воркеров почти не влияет, так что дело не в нехватке воркеров и не в вытеснении кешей процессора.</li>
+  <li>Точную причину оставшихся ~350 мкс найти не удалось: профилировщик excimer не работает в форкнутых воркерах Swoole, поэтому сравнить
+    профили напрямую не получилось. Отключить middleware статики RoadRunner через <code>octane:start</code> нельзя (RoadRunner не принимает пустой список),
+    а запуск <code>rr</code> напрямую, без <code>octane:start</code>, не был доведён до рабочего состояния.</li>
+  <li><b>Память:</b> каждый воркер RoadRunner — отдельный процесс с полностью загруженным Laravel и своим OPcache (~60 МиБ), поэтому 16 воркеров — ~1 ГиБ.
+    Воркеры Swoole форкаются от master-процесса и делят страницы памяти: 181–242 МиБ.</li>
+</ul>
+<p class="small muted">Тесты: 37 (30 из Octane и 7 новых на совпадение запроса и ответа <code>DirectRoadRunnerClient</code> с PSR-7-путём). Ответы проекта
+совпадают со штатным воркером на 55 запросах и с Octane на Swoole (кроме данных БД).</p>
+</section>
+
+<!-- ============================ 9. SYMFONY RR ============================ -->
+<section class="pb c-rr">
+<div class="phead"><h2><span class="num">9</span>Symfony RoadRunner</h2><span class="stack">Go HTTP-сервер · PHP-воркеры через pipe · Baldinof RoadRunnerBundle</span></div>
+<div class="summary">
+  <div><div class="l">БД, RPS</div><div class="v">4 504 → 7 266</div><div class="d">+61%</div></div>
+  <div><div class="l">Поиск SDK / native</div><div class="v">3 236 / 4 178</div><div class="d">было 2 403 (+35%)</div></div>
+  <div><div class="l">p95 БД / поиск</div><div class="v">18,6 / 68 мс</div><div class="d">было 25,6 / 98</div></div>
+  <div><div class="l">Память, пик</div><div class="v">220–798 МиБ</div><div class="d">8–24 воркера</div></div>
 </div>
 <table>
   <thead><tr><th>Что сделано</th><th>Где</th><th>Эффект</th></tr></thead>
   <tbody>
+    <tr><td><code>ext-protobuf</code>: <code>roadrunner-http</code> v4 передаёт каждый запрос в protobuf, без расширения его разбирает <code>google/protobuf</code> на чистом PHP</td><td><code>Dockerfile</code></td><td><span class="tag pos">БД +29%, <code>/up</code> +41%</span></td></tr>
+    <tr><td>Сервисы через конструктор контроллера, а не аргументами экшенов; ограничения валидации поиска создаются один раз</td><td><code>src/Http/ProductController.php</code></td><td><span class="tag pos">+2%</span></td></tr>
     <tr><td>JIT tracing — воркеры живут долго, JIT успевает скомпилировать горячий код</td><td><code>docker/php.ini</code></td><td><span class="tag pos">БД +9%</span></td></tr>
     <tr><td>Эмуляция prepared statements</td><td><code>ConnectionFactory.php</code></td><td><span class="tag pos">БД +9%</span></td></tr>
-    <tr><td><code>zend.assertions=-1</code></td><td><code>docker/php.ini</code></td><td><span class="tag neu">гигиена</span></td></tr>
+    <tr><td>8 воркеров на БД вместо 24</td><td>переменная <code>WORKERS</code></td><td><span class="tag pos">+4%, память ×0,4</span></td></tr>
   </tbody>
 </table>
-<ul>
-  <li><b>Число воркеров</b> от 8 до 24 почти не влияет на RPS, но сильно влияет на память: 12 воркеров — 435 МиБ, 24 — 650 МиБ.</li>
-  <li><b>На поиске прирост скромный</b> (+5%): код приложения уже был в хорошем состоянии, а основное время уходит на клиент OpenSearch и сериализацию,
-    общие для всех проектов.</li>
-  <li><code>max_jobs</code> 200 000 вместо 10 000 — без эффекта.</li>
+<h3>Где тратилось время</h3>
+<p>Пустой эндпоинт <code>/up</code> давал всего 6 500 RPS — ~610 мкс CPU на запрос, почти столько же, сколько весь запрос к БД. CPU под нагрузкой делится
+так: Go-процесс <code>rr</code> ~20%, PHP-воркеры ~80%. Профиль PHP-воркера (excimer, после установки <code>ext-protobuf</code>):</p>
+<div class="two">
+<table>
+  <thead><tr><th>Часть запроса к БД</th><th class="n">CPU</th></tr></thead>
+  <tbody>
+    <tr><td><code>findById</code> (PDO, сеть)</td><td class="n">~20%</td></tr>
+    <tr><td>Приём запроса: goridge, protobuf, HttpFoundation</td><td class="n">~18%</td></tr>
+    <tr><td>Отправка ответа</td><td class="n">~11%</td></tr>
+    <tr><td>Маршрутизация (<code>RouterListener</code>, <code>RequestContext</code>)</td><td class="n">~10%</td></tr>
+    <tr><td><code>ArgumentResolver</code> (Reflection сервисов-аргументов)</td><td class="n">~7%</td></tr>
+    <tr><td><code>ResponseListener</code>, <code>ServicesResetter</code>, <code>DebugHandlersListener</code></td><td class="n">~11%</td></tr>
+  </tbody>
+</table>
+<ul class="small">
+  <li><code>ServicesResetter</code> не трогали: это защита Symfony от утечки состояния между запросами.</li>
+  <li><code>GOGC=400</code> для Go-процесса — 6 977 против 6 929 RPS, в пределах разброса; не внесено.</li>
+  <li>Внедрение через конструктор <b>замедлило PHP-FPM</b> на 8% (3 875 → 3 570 RPS): там контроллер создаётся на каждый запрос и собирает все зависимости.
+    Поэтому в FPM контроллер оставлен с аргументами экшенов.</li>
+  <li>Ответы на 56 запросах (чтение, 404, 422, POST, оба поиска) совпадают с прежней версией; тесты — 17.</li>
 </ul>
+</div>
 </section>
 
-<!-- ============================ 8. FPM ============================ -->
+<!-- ============================ 10. FPM ============================ -->
 <section class="c-fpm">
-<div class="phead"><h2><span class="num">9</span>Symfony PHP-FPM</h2><span class="stack">nginx · php-fpm · процесс на запрос</span></div>
+<div class="phead"><h2><span class="num">10</span>Symfony PHP-FPM</h2><span class="stack">nginx · php-fpm · процесс на запрос</span></div>
 <div class="summary">
   <div><div class="l">БД, RPS</div><div class="v">3 038 → 3 875</div><div class="d">+28%</div></div>
   <div><div class="l">Поиск, RPS</div><div class="v">1 489 → 1 702</div><div class="d">+14%</div></div>
@@ -700,15 +795,17 @@ fi</pre>
 
 <!-- ============================ 9. CORRECTNESS ============================ -->
 <section>
-<h2><span class="num">10</span>Проверка корректности</h2>
+<h2><span class="num">11</span>Проверка корректности</h2>
 <ul>
-  <li><b>Тесты:</b> Octane — 30, Hyperf — 30, Symfony RoadRunner и PHP-FPM — по 17 (в Symfony-проекты добавлен PHPUnit). Тесты на валидацию поиска
+  <li><b>Тесты:</b> Octane — 30, Octane + RoadRunner — 37, Hyperf — 30, Symfony RoadRunner и PHP-FPM — по 17 (в Symfony-проекты добавлен PHPUnit). Тесты на валидацию поиска
     проходят и на старом коде с FormRequest, и на новом.</li>
   <li><b>Native HTTP client</b> покрыт тестами против настоящего TCP-сервера: keep-alive, chunked с расширениями и трейлером, <code>HEAD</code>,
     ошибки HTTP, <code>Connection: close</code>, повтор после закрытого соединения, обнаружение закрытого простаивающего соединения, переиспользование
     persistent-сокета и защита от непрочитанного чужого ответа. Адаптер проверен на тело запроса, гидрацию, ошибки и создание индекса.</li>
   <li><b>Эндпоинты SDK и native</b> отвечают побайтно одинаково на 35 запросах в каждом проекте: 9 успешных (разные <code>q</code> и <code>limit</code>,
     пустой и кириллический запрос) и 26 на валидацию.</li>
+  <li><b>Последние правки</b> (<code>ext-protobuf</code> и конструктор в Symfony RR, <code>FlushLocaleState</code> в Octane, прямой клиент в Octane + RR)
+    не изменили ответов: сравнение на 55–56 запросах до и после совпало полностью.</li>
   <li><b>Перезапуск OpenSearch</b> при открытых keep-alive и persistent-соединениях: после него 40 из 40 запросов к native-эндпоинту успешны во всех проектах.</li>
   <li><b>Коды ответов</b> на оптимизированных образах всех четырёх проектов совпадают с исходными: <code>200</code> для существующего товара,
     <code>404</code> для отсутствующего, <code>422</code> на невалидные данные при чтении, поиске и создании товара.</li>
@@ -722,17 +819,21 @@ Octane отвечает <code>422</code> на <code>"description": ""</code>: <c
 а правило требует строку. Hyperf и Symfony такой запрос принимают. Чтобы поведение совпадало, достаточно правила <code>nullable</code>.</div>
 
 <!-- ============================ 10. PROD ============================ -->
-<h2 style="margin-top:8mm"><span class="num">11</span>Что учесть при переносе на прод</h2>
+<h2 style="margin-top:8mm"><span class="num">12</span>Что учесть при переносе на прод</h2>
 <table>
   <thead><tr><th style="width:30%">Пункт</th><th>Что сделать</th></tr></thead>
   <tbody>
-    <tr><td><b>Число воркеров</b></td><td>Значения в compose-файлах не менялись. Ориентиры на один поток CPU: Hyperf 2, Octane 2 (БД) – 4 (поиск), RoadRunner 2–6, FPM 3–6.</td></tr>
+    <tr><td><b>Число воркеров</b></td><td>Значения в compose-файлах не менялись. Ориентиры на один поток CPU: Hyperf 2, Octane 2 (БД) – 4 (поиск), Symfony RoadRunner 2 (БД) – 6 (поиск), Octane + RoadRunner 4–6, FPM 3–6.</td></tr>
     <tr class="c-hyperf"><td><span class="dot"></span><b>Метрики Hyperf</b></td><td><code>MetricMiddleware</code> временно закомментирован. Чтобы вернуть метрики, раскомментировать его в <code>config/autoload/middlewares.php</code>
       и задать <code>METRIC_DRIVER=prometheus</code>. Он будет стоить ~20% CPU на запрос из-за <code>make()</code> фабрики — стоит кешировать фабрику в своём middleware.</td></tr>
     <tr class="c-hyperf"><td><span class="dot"></span><b>Перезапуск воркеров Hyperf</b></td><td><code>SWOOLE_MAX_REQUEST</code>, по умолчанию 200 000. При утечке памяти можно снизить, но лучше не ниже 50 000.</td></tr>
     <tr class="c-octane"><td><span class="dot"></span><b>CORS в Octane</b></td><td>Вернуть <code>HandleCors</code>, если API вызывается из браузера.</td></tr>
     <tr class="c-octane"><td><span class="dot"></span><b>Listener'ы Octane</b></td><td>При добавлении сессий, auth, очередей или view вернуть нужные listener'ы в <code>PrepareSandbox::LISTENERS</code>.</td></tr>
     <tr><td><b>Валидация поиска</b> (Octane, Hyperf)</td><td>Новый параметр поиска добавлять в <code>SearchProductsQuery</code> и в тесты. Остальные эндпоинты — на штатном FormRequest.</td></tr>
+    <tr class="c-rr"><td><span class="dot"></span><b>RoadRunner: <code>ext-protobuf</code></b></td><td>Обязательно ставить в образ любого проекта на RoadRunner 2025+: без него запросы разбирает
+      <code>google/protobuf</code> на чистом PHP (−29…41% RPS).</td></tr>
+    <tr class="c-octrr"><td><span class="dot"></span><b>Octane + RoadRunner</b></td><td>Каждый воркер — ~60 МиБ: 16 воркеров — ~1 ГиБ. Прямой клиент (<code>bin/roadrunner-worker</code>) буферизует
+      streamed-ответы; для стриминга вернуть штатный воркер через <code>OCTANE_ROADRUNNER_COMMAND</code>.</td></tr>
     <tr><td><b>Native HTTP client</b></td><td>Только <code>http://</code>, без TLS, авторизации и балансировки по узлам кластера. Для production-кластера с TLS
       нужно расширить клиент или использовать SDK-эндпоинт. Повторная отправка допустима только для идемпотентных запросов.</td></tr>
     <tr class="c-hyperf"><td><span class="dot"></span><b>Пул соединений Hyperf</b></td><td><code>OPENSEARCH_COROUTINE_CONCURRENCY</code> задаёт и пул SDK, и пул native HTTP client;
@@ -796,6 +897,9 @@ Octane отвечает <code>422</code> на <code>"description": ""</code>: <c
     <tr><td>+ эмуляция prepare</td><td class="n">5 317</td><td class="n">—</td></tr>
     <tr><td>То же, 8 воркеров</td><td class="n">5 166</td><td class="n">2 441</td></tr>
     <tr><td>То же, 12 воркеров</td><td class="n">5 123</td><td class="n">2 455</td></tr>
+    <tr><td>+ <code>ext-protobuf</code>, 24 воркера</td><td class="n">6 806</td><td class="n">—</td></tr>
+    <tr><td>+ внедрение через конструктор, 24</td><td class="n">6 929</td><td class="n">—</td></tr>
+    <tr><td>То же, 8 / 12 / 24 воркера</td><td class="n">7 266 / 7 031 / 6 933</td><td class="n">2 989 / 3 087 / 3 236</td></tr>
   </tbody>
 </table>
 </div>
@@ -832,15 +936,18 @@ Octane отвечает <code>422</code> на <code>"description": ""</code>: <c
       <code>app/Adapter/In/Http/Request/SearchProductsQuery.php</code> (новый, вместо <code>SearchProductsRequest.php</code>); <code>tests/Feature/CatalogValidationTest.php</code>;
       <code>Dockerfile</code>; <code>docker/php.ini</code> (новый); <code>composer.json</code>, <code>composer.lock</code>;
       native: <code>app/Adapter/Out/Search/OpenSearch/Native/*</code>, <code>app/Adapter/In/Http/Controller/NativeProductSearchController.php</code>, <code>routes/api.php</code>,
-      <code>tests/Unit/Native/*</code></td></tr>
-    <tr class="c-rr"><td><span class="dot"></span><b>Symfony RoadRunner</b></td><td><code>docker/php.ini</code>; <code>src/Adapter/Out/Persistence/PostgreSQL/ConnectionFactory.php</code>;
-      native: <code>src/Adapter/Out/Search/OpenSearch/Native/*</code>, <code>src/Http/ProductController.php</code>, <code>config/services.yaml</code>;
+      <code>tests/Unit/Native/*</code>; <code>app/Octane/PrepareSandbox.php</code> (без <code>FlushLocaleState</code>)</td></tr>
+    <tr class="c-octrr"><td><span class="dot"></span><b>Octane + RoadRunner</b></td><td>новый проект <code>laravel-octane-rr/</code> — копия <code>laravel-octane</code>; отличия: <code>Dockerfile</code>, <code>docker/start.sh</code>,
+      <code>config/octane.php</code>, <code>composer.json</code>, <code>composer.lock</code>, <code>bin/roadrunner-worker</code>, <code>app/Octane/RoadRunner/DirectRoadRunnerClient.php</code>,
+      <code>tests/Unit/RoadRunner/DirectRoadRunnerClientTest.php</code>, <code>compose.yaml</code>, <code>README.md</code></td></tr>
+    <tr class="c-rr"><td><span class="dot"></span><b>Symfony RoadRunner</b></td><td><code>Dockerfile</code> (<code>ext-protobuf</code>); <code>docker/php.ini</code>; <code>src/Adapter/Out/Persistence/PostgreSQL/ConnectionFactory.php</code>;
+      native: <code>src/Adapter/Out/Search/OpenSearch/Native/*</code>, <code>src/Http/ProductController.php</code> (также внедрение через конструктор), <code>config/services.yaml</code>;
       тесты: <code>tests/</code>, <code>phpunit.xml.dist</code>, <code>composer.json</code>, <code>composer.lock</code> (PHPUnit как dev-зависимость)</td></tr>
     <tr class="c-fpm"><td><span class="dot"></span><b>Symfony PHP-FPM</b></td><td><code>docker/php.ini</code>; <code>docker/start.sh</code>; <code>src/Adapter/Out/Persistence/PostgreSQL/ConnectionFactory.php</code>;
       native: те же файлы, что у RoadRunner (с persistent-сокетом)</td></tr>
     <tr><td><b>Все проекты</b></td><td><code>Adapter/Out/Search/OpenSearch/OpenSearchProductDocument.php</code> (новый, общий для SDK и native),
       <code>OpenSearchProductSearch.php</code> (построение запроса вынесено в общий класс)</td></tr>
-    <tr><td><b>Стенд</b></td><td><code>reports/bench-app.sh</code> — запуск приложения на выделенных CPU; <code>bench-k6.sh</code> (типы <code>pg</code>, <code>os</code> — OpenSearch SDK, <code>osn</code> — native HTTP client), <code>bench-run.sh</code>, <code>bench-measure.sh</code> — прогрев и замер;
+    <tr><td><b>Стенд</b></td><td><code>reports/bench-app.sh</code> — запуск приложения на выделенных CPU; <code>bench-app.sh</code> поддерживает проект <code>octrr</code>; <code>bench-k6.sh</code> (типы <code>pg</code>, <code>os</code> — OpenSearch SDK, <code>osn</code> — native HTTP client), <code>bench-run.sh</code>, <code>bench-measure.sh</code> — прогрев и замер;
       <code>laravel-octane/loadtests/opensearch-app.tmp.js</code> (путь поиска из <code>SEARCH_PATH</code>);
       <code>bench-mon.py</code> — CPU и память из cgroup; <code>benchmark-2026-11-29-raw.txt</code> — сырые результаты всех прогонов.</td></tr>
   </tbody>

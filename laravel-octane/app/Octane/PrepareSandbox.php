@@ -33,7 +33,8 @@ final class PrepareSandbox
         Listeners\FlushMonologState::class,
         Listeners\FlushStrCache::class,
         Listeners\FlushTranslatorCache::class,
-        Listeners\FlushLocaleState::class,
+        // FlushLocaleState is left out: the API never changes the locale, and resetting it fires Carbon's
+        // locale listener on every request (~25 us per request, ~7% of the in-process request cost).
         Listeners\GiveNewRequestInstanceToApplication::class,
     ];
 

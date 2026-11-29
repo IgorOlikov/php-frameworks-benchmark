@@ -7,10 +7,10 @@ CPUS=3,4,9,10
 docker rm -f bench-app bench-web >/dev/null 2>&1; docker volume rm bench-sock >/dev/null 2>&1
 COMMON="--network bench --cpuset-cpus $CPUS"
 case $P in
- octane)
+ octane|octrr)
   docker run -d --name bench-app $COMMON -p 127.0.0.1:9601:9501 "$@" -e APP_KEY=${BENCH_APP_KEY:-base64:$(head -c32 /dev/urandom | base64)} \
-   -e OCTANE_WORKERS=$W -e DB_CONNECTION=pgsql -e DB_HOST=postgres -e DB_DATABASE=c_octane -e DB_USERNAME=catalog -e DB_PASSWORD=secret \
-   -e OPENSEARCH_HOST=http://opensearch:9200 -e OPENSEARCH_PRODUCT_INDEX=p_octane -e OPENSEARCH_REFRESH=false \
+   -e OCTANE_WORKERS=$W -e DB_CONNECTION=pgsql -e DB_HOST=postgres -e DB_DATABASE=c_$P -e DB_USERNAME=catalog -e DB_PASSWORD=secret \
+   -e OPENSEARCH_HOST=http://opensearch:9200 -e OPENSEARCH_PRODUCT_INDEX=p_$P -e OPENSEARCH_REFRESH=false \
    -e SESSION_DRIVER=array -e CACHE_STORE=array -e LOG_CHANNEL=stderr $IMG >/dev/null; H=/up;;
  hyperf)
   docker run -d --name bench-app $COMMON -p 127.0.0.1:9601:9501 "$@" -e APP_NAME=catalog -e APP_ENV=prod -e SCAN_CACHEABLE=true \

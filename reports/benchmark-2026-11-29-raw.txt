@@ -400,3 +400,113 @@ osn N2-hyperf-W8 vus=200 rps=9016 p95=39.81 p99=49.19 checks_fail=0 req_fail=0
 osn N2-hyperf-W8-pool16 vus=200 rps=9131 p95=35.63 p99=44.42 checks_fail=0 req_fail=0
 os N2-hyperf-W8-pool16 vus=200 rps=6520 p95=77.46 p99=81.30 checks_fail=0 req_fail=0
 os N2-octane-W16 vus=200 rps=2920 p95=77.01 p99=84.43 checks_fail=0 req_fail=0
+=== SYMFONY RR OPT + OCTANE RR + FINAL ROUND (os = SDK, osn = native)
+idle R2-sfrr-native-W24 app:cpu=0% mem_avg=462MiB mem_max=462MiB
+pg R2-sfrr-native-W24 app:cpu=396% mem_avg=634MiB mem_max=648MiB db:cpu=79% mem_avg=119MiB mem_max=119MiB
+idle R2-sfrr-protobuf-W24 app:cpu=0% mem_avg=465MiB mem_max=465MiB
+pg R2-sfrr-protobuf-W24 app:cpu=391% mem_avg=569MiB mem_max=572MiB db:cpu=103% mem_avg=119MiB mem_max=120MiB
+idle R2-sfrr-opt-W24 app:cpu=0% mem_avg=466MiB mem_max=467MiB
+pg R2-sfrr-opt-W24 app:cpu=393% mem_avg=584MiB mem_max=590MiB db:cpu=105% mem_avg=119MiB mem_max=119MiB
+idle R2-sfrr-opt-gogc400-W24 app:cpu=0% mem_avg=466MiB mem_max=466MiB
+pg R2-sfrr-opt-gogc400-W24 app:cpu=393% mem_avg=633MiB mem_max=688MiB db:cpu=106% mem_avg=119MiB mem_max=120MiB
+idle R2-sfrr-opt-W8 app:cpu=0% mem_avg=167MiB mem_max=167MiB
+pg R2-sfrr-opt-W8 app:cpu=389% mem_avg=217MiB mem_max=222MiB db:cpu=103% mem_avg=89MiB mem_max=90MiB
+idle R2-sfrr-opt-W12 app:cpu=0% mem_avg=241MiB mem_max=241MiB
+pg R2-sfrr-opt-W12 app:cpu=392% mem_avg=308MiB mem_max=314MiB db:cpu=104% mem_avg=97MiB mem_max=97MiB
+idle ORR-base-W8 app:cpu=0% mem_avg=319MiB mem_max=319MiB
+pg ORR-base-W8 app:cpu=394% mem_avg=523MiB mem_max=532MiB db:cpu=52% mem_avg=105MiB mem_max=106MiB
+idle ORR-base-W16 app:cpu=0% mem_avg=515MiB mem_max=516MiB
+pg ORR-base-W16 app:cpu=395% mem_avg=971MiB mem_max=975MiB db:cpu=54% mem_avg=121MiB mem_max=121MiB
+idle ORR-base-W8 app:cpu=0% mem_avg=319MiB mem_max=319MiB
+pg ORR-base-W8 app:cpu=394% mem_avg=521MiB mem_max=532MiB db:cpu=52% mem_avg=105MiB mem_max=106MiB
+idle ORR-direct-W8 app:cpu=0% mem_avg=317MiB mem_max=317MiB
+pg ORR-direct-W8 app:cpu=394% mem_avg=519MiB mem_max=524MiB db:cpu=56% mem_avg=106MiB mem_max=106MiB
+idle ORR-direct-W16 app:cpu=0% mem_avg=513MiB mem_max=513MiB
+pg ORR-direct-W16 app:cpu=394% mem_avg=959MiB mem_max=968MiB db:cpu=57% mem_avg=121MiB mem_max=121MiB
+idle ORR-direct-auth-W8 app:cpu=0% mem_avg=316MiB mem_max=317MiB
+pg ORR-direct-auth-W8 app:cpu=394% mem_avg=520MiB mem_max=527MiB db:cpu=56% mem_avg=106MiB mem_max=106MiB
+idle ORR-ref-octane-swoole-W8 app:cpu=0% mem_avg=173MiB mem_max=173MiB
+pg ORR-ref-octane-swoole-W8 app:cpu=399% mem_avg=148MiB mem_max=180MiB db:cpu=80% mem_avg=106MiB mem_max=106MiB
+idle ORR-direct-W4 app:cpu=0% mem_avg=219MiB mem_max=219MiB
+pg ORR-direct-W4 app:cpu=346% mem_avg=300MiB mem_max=304MiB db:cpu=51% mem_avg=98MiB mem_max=99MiB
+idle ORR-direct-W6 app:cpu=0% mem_avg=268MiB mem_max=268MiB
+pg ORR-direct-W6 app:cpu=386% mem_avg=412MiB mem_max=416MiB db:cpu=56% mem_avg=102MiB mem_max=102MiB
+idle F4-sfrr-before-W24 app:cpu=0% mem_avg=462MiB mem_max=462MiB
+pg F4-sfrr-before-W24 app:cpu=396% mem_avg=634MiB mem_max=651MiB db:cpu=79% mem_avg=135MiB mem_max=136MiB
+idle F4-sfrr-before-W12 app:cpu=0% mem_avg=241MiB mem_max=242MiB
+os F4-sfrr-before-W12 app:cpu=395% mem_avg=429MiB mem_max=434MiB db:cpu=118% mem_avg=2542MiB mem_max=2542MiB
+idle F4-sfrr-before-W12 app:cpu=0% mem_avg=431MiB mem_max=431MiB
+osn F4-sfrr-before-W12 app:cpu=394% mem_avg=404MiB mem_max=430MiB db:cpu=143% mem_avg=2542MiB mem_max=2542MiB
+idle F4-sfrr-before-W24 app:cpu=0% mem_avg=462MiB mem_max=462MiB
+osn F4-sfrr-before-W24 app:cpu=397% mem_avg=670MiB mem_max=683MiB db:cpu=150% mem_avg=2542MiB mem_max=2542MiB
+idle F4-sfrr-opt-W8 app:cpu=0% mem_avg=167MiB mem_max=167MiB
+pg F4-sfrr-opt-W8 app:cpu=389% mem_avg=217MiB mem_max=220MiB db:cpu=102% mem_avg=105MiB mem_max=106MiB
+idle F4-sfrr-opt-W8 app:cpu=0% mem_avg=217MiB mem_max=218MiB
+os F4-sfrr-opt-W8 app:cpu=383% mem_avg=283MiB mem_max=288MiB db:cpu=138% mem_avg=2564MiB mem_max=2565MiB
+idle F4-sfrr-opt-W8 app:cpu=0% mem_avg=282MiB mem_max=282MiB
+osn F4-sfrr-opt-W8 app:cpu=370% mem_avg=241MiB mem_max=280MiB db:cpu=174% mem_avg=2564MiB mem_max=2565MiB
+idle F4-sfrr-opt-W12 app:cpu=0% mem_avg=241MiB mem_max=242MiB
+pg F4-sfrr-opt-W12 app:cpu=392% mem_avg=307MiB mem_max=312MiB db:cpu=104% mem_avg=113MiB mem_max=113MiB
+idle F4-sfrr-opt-W12 app:cpu=0% mem_avg=312MiB mem_max=312MiB
+os F4-sfrr-opt-W12 app:cpu=394% mem_avg=409MiB mem_max=414MiB db:cpu=140% mem_avg=2564MiB mem_max=2565MiB
+idle F4-sfrr-opt-W12 app:cpu=0% mem_avg=410MiB mem_max=410MiB
+osn F4-sfrr-opt-W12 app:cpu=393% mem_avg=346MiB mem_max=410MiB db:cpu=182% mem_avg=2564MiB mem_max=2565MiB
+idle F4-sfrr-opt-W24 app:cpu=0% mem_avg=468MiB mem_max=468MiB
+pg F4-sfrr-opt-W24 app:cpu=392% mem_avg=586MiB mem_max=599MiB db:cpu=105% mem_avg=135MiB mem_max=135MiB
+idle F4-sfrr-opt-W24 app:cpu=0% mem_avg=582MiB mem_max=583MiB
+os F4-sfrr-opt-W24 app:cpu=397% mem_avg=785MiB mem_max=798MiB db:cpu=144% mem_avg=2565MiB mem_max=2565MiB
+idle F4-sfrr-opt-W24 app:cpu=0% mem_avg=782MiB mem_max=782MiB
+osn F4-sfrr-opt-W24 app:cpu=395% mem_avg=660MiB mem_max=788MiB db:cpu=180% mem_avg=2565MiB mem_max=2565MiB
+idle F4-sffpm-opt-W12 app:cpu=0% mem_avg=32MiB mem_max=32MiB
+pg F4-sffpm-opt-W12 app:cpu=400% mem_avg=43MiB mem_max=44MiB db:cpu=50% mem_avg=113MiB mem_max=114MiB
+idle F4-sffpm-opt-W12 app:cpu=0% mem_avg=43MiB mem_max=43MiB
+osn F4-sffpm-opt-W12 app:cpu=398% mem_avg=49MiB mem_max=50MiB db:cpu=113% mem_avg=2565MiB mem_max=2565MiB
+idle F4-sffpm-opt-W24 app:cpu=0% mem_avg=37MiB mem_max=37MiB
+os F4-sffpm-opt-W24 app:cpu=400% mem_avg=72MiB mem_max=73MiB db:cpu=77% mem_avg=2565MiB mem_max=2565MiB
+idle F4-octane-final2-W8 app:cpu=0% mem_avg=173MiB mem_max=173MiB
+pg F4-octane-final2-W8 app:cpu=399% mem_avg=148MiB mem_max=181MiB db:cpu=82% mem_avg=106MiB mem_max=106MiB
+idle F4-octane-final2-W12 app:cpu=0% mem_avg=199MiB mem_max=199MiB
+osn F4-octane-final2-W12 app:cpu=398% mem_avg=189MiB mem_max=207MiB db:cpu=168% mem_avg=2565MiB mem_max=2565MiB
+idle F4-octane-final2-W16 app:cpu=0% mem_avg=226MiB mem_max=227MiB
+os F4-octane-final2-W16 app:cpu=400% mem_avg=241MiB mem_max=242MiB db:cpu=130% mem_avg=2565MiB mem_max=2565MiB
+idle F4-octrr-base-W16 app:cpu=0% mem_avg=516MiB mem_max=516MiB
+pg F4-octrr-base-W16 app:cpu=395% mem_avg=970MiB mem_max=978MiB db:cpu=53% mem_avg=121MiB mem_max=121MiB
+idle F4-octrr-base-W16 app:cpu=0% mem_avg=970MiB mem_max=970MiB
+os F4-octrr-base-W16 app:cpu=398% mem_avg=1037MiB mem_max=1072MiB db:cpu=95% mem_avg=2565MiB mem_max=2565MiB
+idle F4-octrr-base-W16 app:cpu=0% mem_avg=1041MiB mem_max=1041MiB
+osn F4-octrr-base-W16 app:cpu=397% mem_avg=1014MiB mem_max=1050MiB db:cpu=115% mem_avg=2565MiB mem_max=2565MiB
+idle F4-octrr-final-W8 app:cpu=0% mem_avg=317MiB mem_max=317MiB
+pg F4-octrr-final-W8 app:cpu=394% mem_avg=520MiB mem_max=526MiB db:cpu=58% mem_avg=106MiB mem_max=106MiB
+idle F4-octrr-final-W8 app:cpu=0% mem_avg=520MiB mem_max=520MiB
+os F4-octrr-final-W8 app:cpu=389% mem_avg=566MiB mem_max=576MiB db:cpu=106% mem_avg=2565MiB mem_max=2565MiB
+idle F4-octrr-final-W8 app:cpu=0% mem_avg=568MiB mem_max=568MiB
+osn F4-octrr-final-W8 app:cpu=386% mem_avg=534MiB mem_max=559MiB db:cpu=129% mem_avg=2565MiB mem_max=2565MiB
+idle F4-octrr-final-W16 app:cpu=0% mem_avg=512MiB mem_max=513MiB
+pg F4-octrr-final-W16 app:cpu=395% mem_avg=961MiB mem_max=967MiB db:cpu=59% mem_avg=121MiB mem_max=121MiB
+idle F4-octrr-final-W16 app:cpu=1% mem_avg=962MiB mem_max=962MiB
+os F4-octrr-final-W16 app:cpu=398% mem_avg=1032MiB mem_max=1050MiB db:cpu=103% mem_avg=2565MiB mem_max=2565MiB
+idle F4-octrr-final-W16 app:cpu=0% mem_avg=1040MiB mem_max=1041MiB
+osn F4-octrr-final-W16 app:cpu=397% mem_avg=982MiB mem_max=1046MiB db:cpu=125% mem_avg=2565MiB mem_max=2565MiB
+idle F4-octrr-final-W24 app:cpu=0% mem_avg=709MiB mem_max=709MiB
+pg F4-octrr-final-W24 app:cpu=396% mem_avg=1397MiB mem_max=1419MiB db:cpu=59% mem_avg=136MiB mem_max=136MiB
+idle F4-octrr-final-W24 app:cpu=0% mem_avg=1392MiB mem_max=1392MiB
+os F4-octrr-final-W24 app:cpu=398% mem_avg=1535MiB mem_max=1556MiB db:cpu=102% mem_avg=2565MiB mem_max=2565MiB
+idle F4-octrr-final-W24 app:cpu=0% mem_avg=1528MiB mem_max=1528MiB
+osn F4-octrr-final-W24 app:cpu=397% mem_avg=1423MiB mem_max=1434MiB db:cpu=132% mem_avg=2565MiB mem_max=2565MiB
+pg P-sfrr-native-W24 vus=100 rps=4872 p95=29.07 p99=34.86 checks_fail=0 req_fail=0
+pg P-sfrr-protobuf-W24 vus=100 rps=6895 p95=18.20 p99=22.16 checks_fail=0 req_fail=0
+pg R2-sfrr-native-W24 vus=100 rps=5294 p95=22.47 p99=24.95 checks_fail=0 req_fail=0
+pg R2-sfrr-protobuf-W24 vus=100 rps=6806 p95=18.59 p99=24.80 checks_fail=0 req_fail=0
+pg R2-sfrr-opt-W24 vus=100 rps=6929 p95=18.63 p99=23.18 checks_fail=0 req_fail=0
+pg R2-sfrr-opt-gogc400-W24 vus=100 rps=6977 p95=18.25 p99=23.37 checks_fail=0 req_fail=0
+pg R2-sfrr-opt-W8 vus=100 rps=7223 p95=18.78 p99=24.67 checks_fail=0 req_fail=0
+pg R2-sfrr-opt-W12 vus=100 rps=6995 p95=19.62 p99=24.48 checks_fail=0 req_fail=0
+pg ORR-base-W8 vus=100 rps=3383 p95=36.25 p99=65.18 checks_fail=0 req_fail=0
+pg ORR-base-W16 vus=100 rps=3487 p95=31.99 p99=33.94 checks_fail=0 req_fail=0
+pg ORR-base-W8 vus=100 rps=3377 p95=38.80 p99=50.93 checks_fail=0 req_fail=0
+pg ORR-direct-W8 vus=100 rps=3625 p95=36.87 p99=48.40 checks_fail=0 req_fail=0
+pg ORR-direct-W16 vus=100 rps=3716 p95=30.04 p99=32.09 checks_fail=0 req_fail=0
+pg ORR-direct-auth-W8 vus=100 rps=3629 p95=33.81 p99=54.13 checks_fail=0 req_fail=0
+pg ORR-ref-octane-swoole-W8 vus=100 rps=5933 p95=18.66 p99=21.38 checks_fail=0 req_fail=0
+pg ORR-direct-W4 vus=100 rps=3496 p95=35.14 p99=77.29 checks_fail=0 req_fail=0
+pg ORR-direct-W6 vus=100 rps=3603 p95=37.56 p99=50.28 checks_fail=0 req_fail=0
