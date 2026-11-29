@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace App\Adapter\In\Http\Controller;
 
 use App\Adapter\In\Http\Request\CreateProductRequest;
-use App\Adapter\In\Http\Request\SearchProductsRequest;
+use App\Adapter\In\Http\Request\SearchProductsQuery;
 use App\Application\Catalog\DTO\CreateProductInput;
 use App\Application\Ports\In\CreateProductUseCaseInterface;
 use App\Application\Ports\In\GetProductUseCaseInterface;
 use App\Application\Ports\In\SearchProductsUseCaseInterface;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 final class ProductController
 {
@@ -41,12 +42,12 @@ final class ProductController
         return response()->json(['data' => $this->getProduct->execute($id)]);
     }
 
-    public function search(SearchProductsRequest $request): JsonResponse
+    public function search(Request $request): JsonResponse
     {
-        $input = $request->validated();
+        $query = SearchProductsQuery::fromRequest($request);
 
         return response()->json([
-            'data' => $this->searchProducts->execute($input['q'] ?? '', (int) ($input['limit'] ?? 20)),
+            'data' => $this->searchProducts->execute($query->q, $query->limit),
         ]);
     }
 }

@@ -240,3 +240,46 @@ idle R-hyperf-final-W12 app:cpu=1% mem_avg=52MiB mem_max=52MiB
 pg R-hyperf-final-W12 app:cpu=396% mem_avg=95MiB mem_max=110MiB db:cpu=242% mem_avg=246MiB mem_max=246MiB
 idle R-hyperf-final-W12 app:cpu=24% mem_avg=87MiB mem_max=100MiB
 os R-hyperf-final-W12 app:cpu=400% mem_avg=113MiB mem_max=115MiB db:cpu=209% mem_avg=2594MiB mem_max=2595MiB
+=== OCTANE VARIANTS + FINAL (layout v3)
+idle O-best-W8 app:cpu=0% mem_avg=175MiB mem_max=175MiB
+pg O-best-W8 app:cpu=399% mem_avg=154MiB mem_max=186MiB db:cpu=79% mem_avg=89MiB mem_max=90MiB
+idle O-best-W16 app:cpu=0% mem_avg=208MiB mem_max=208MiB
+os O-best-W16 app:cpu=400% mem_avg=231MiB mem_max=231MiB db:cpu=94% mem_avg=2594MiB mem_max=2595MiB
+idle O-A2-officialphp-W8 app:cpu=0% mem_avg=172MiB mem_max=172MiB
+pg O-A2-officialphp-W8 app:cpu=399% mem_avg=149MiB mem_max=181MiB db:cpu=82% mem_avg=90MiB mem_max=90MiB
+idle O-A2-officialphp-W16 app:cpu=0% mem_avg=225MiB mem_max=225MiB
+os O-A2-officialphp-W16 app:cpu=399% mem_avg=244MiB mem_max=245MiB db:cpu=101% mem_avg=2594MiB mem_max=2595MiB
+idle O-B-validation-W8 app:cpu=0% mem_avg=175MiB mem_max=176MiB
+pg O-B-validation-W8 app:cpu=399% mem_avg=155MiB mem_max=185MiB db:cpu=79% mem_avg=89MiB mem_max=90MiB
+idle O-B-validation-W16 app:cpu=0% mem_avg=207MiB mem_max=207MiB
+os O-B-validation-W16 app:cpu=399% mem_avg=226MiB mem_max=227MiB db:cpu=119% mem_avg=2594MiB mem_max=2595MiB
+idle O-C-validation-guzzle7-W8 app:cpu=0% mem_avg=175MiB mem_max=175MiB
+pg O-C-validation-guzzle7-W8 app:cpu=399% mem_avg=157MiB mem_max=186MiB db:cpu=79% mem_avg=90MiB mem_max=90MiB
+idle O-C-validation-guzzle7-W16 app:cpu=0% mem_avg=213MiB mem_max=213MiB
+os O-C-validation-guzzle7-W16 app:cpu=399% mem_avg=229MiB mem_max=229MiB db:cpu=122% mem_avg=2594MiB mem_max=2595MiB
+idle O-D-validation-officialphp-W8 app:cpu=0% mem_avg=173MiB mem_max=173MiB
+pg O-D-validation-officialphp-W8 app:cpu=399% mem_avg=149MiB mem_max=180MiB db:cpu=82% mem_avg=90MiB mem_max=90MiB
+idle O-D-validation-officialphp-W16 app:cpu=0% mem_avg=222MiB mem_max=222MiB
+os O-D-validation-officialphp-W16 app:cpu=400% mem_avg=238MiB mem_max=239MiB db:cpu=124% mem_avg=2594MiB mem_max=2595MiB
+idle O-E-validation-officialphp-guzzle7-W8 app:cpu=0% mem_avg=172MiB mem_max=173MiB
+pg O-E-validation-officialphp-guzzle7-W8 app:cpu=399% mem_avg=149MiB mem_max=180MiB db:cpu=82% mem_avg=90MiB mem_max=90MiB
+idle O-E-validation-officialphp-guzzle7-W16 app:cpu=0% mem_avg=208MiB mem_max=209MiB
+os O-E-validation-officialphp-guzzle7-W16 app:cpu=399% mem_avg=224MiB mem_max=225MiB db:cpu=129% mem_avg=2594MiB mem_max=2595MiB
+idle O-E-W12 app:cpu=0% mem_avg=199MiB mem_max=199MiB
+os O-E-W12 app:cpu=398% mem_avg=209MiB mem_max=214MiB db:cpu=130% mem_avg=2594MiB mem_max=2595MiB
+idle O-E-W24 app:cpu=0% mem_avg=236MiB mem_max=236MiB
+os O-E-W24 app:cpu=400% mem_avg=256MiB mem_max=256MiB db:cpu=131% mem_avg=2594MiB mem_max=2595MiB
+idle O-E-W16-rep app:cpu=0% mem_avg=212MiB mem_max=212MiB
+os O-E-W16-rep app:cpu=399% mem_avg=227MiB mem_max=228MiB db:cpu=130% mem_avg=2594MiB mem_max=2595MiB
+idle O-best-W16-rep app:cpu=0% mem_avg=217MiB mem_max=218MiB
+os O-best-W16-rep app:cpu=400% mem_avg=237MiB mem_max=238MiB db:cpu=96% mem_avg=2594MiB mem_max=2595MiB
+idle O-E-W6 app:cpu=0% mem_avg=161MiB mem_max=161MiB
+pg O-E-W6 app:cpu=377% mem_avg=137MiB mem_max=169MiB db:cpu=78% mem_avg=86MiB mem_max=86MiB
+idle O-E-W12 app:cpu=0% mem_avg=199MiB mem_max=199MiB
+pg O-E-W12 app:cpu=400% mem_avg=183MiB mem_max=208MiB db:cpu=82% mem_avg=97MiB mem_max=97MiB
+idle O-E-W8-rep app:cpu=0% mem_avg=172MiB mem_max=172MiB
+pg O-E-W8-rep app:cpu=399% mem_avg=148MiB mem_max=179MiB db:cpu=82% mem_avg=90MiB mem_max=90MiB
+idle F2-octane-best2-W8 app:cpu=0% mem_avg=173MiB mem_max=174MiB
+pg F2-octane-best2-W8 app:cpu=399% mem_avg=150MiB mem_max=181MiB db:cpu=82% mem_avg=90MiB mem_max=90MiB
+idle F2-octane-best2-W16 app:cpu=0% mem_avg=227MiB mem_max=227MiB
+os F2-octane-best2-W16 app:cpu=399% mem_avg=241MiB mem_max=242MiB db:cpu=130% mem_avg=2594MiB mem_max=2595MiB

@@ -65,8 +65,8 @@
 В отчёте: результаты до и после, расход CPU и памяти, все оптимизации с эффектом каждой, а также то, что проверили и отбросили.</p>
 
 <div class="kpis">
-  <div class="kpi"><div class="v">×2,74</div><div class="l">Laravel Octane, чтение из БД: 2 111 → 5 785 RPS</div></div>
-  <div class="kpi"><div class="v">×1,76</div><div class="l">Laravel Octane, поиск: 1 221 → 2 144 RPS</div></div>
+  <div class="kpi"><div class="v">×2,88</div><div class="l">Laravel Octane, чтение из БД: 2 111 → 6 090 RPS</div></div>
+  <div class="kpi"><div class="v">×2,47</div><div class="l">Laravel Octane, поиск: 1 221 → 3 011 RPS</div></div>
   <div class="kpi"><div class="v">+60%</div><div class="l">Hyperf, чтение из БД: 10 014 → 15 992 RPS</div></div>
   <div class="kpi"><div class="v">4 потока</div><div class="l">одинаковые для каждого проекта: 2 физических ядра, без соседей</div></div>
 </div>
@@ -79,7 +79,7 @@
     <div class="bar-row"><div class="lbl">Hyperf + Swoole</div><div class="bars">
       <div class="bar base" style="width:50.1%"><span>10 014</span></div><div class="bar best" style="width:80%"><span>15 992</span></div></div></div>
     <div class="bar-row"><div class="lbl">Laravel Octane</div><div class="bars">
-      <div class="bar base" style="width:10.6%"><span>2 111</span></div><div class="bar best" style="width:28.9%"><span>5 785</span></div></div></div>
+      <div class="bar base" style="width:10.6%"><span>2 111</span></div><div class="bar best" style="width:30.5%"><span>6 090</span></div></div></div>
     <div class="bar-row"><div class="lbl">Symfony RoadRunner</div><div class="bars">
       <div class="bar base" style="width:22.5%"><span>4 504</span></div><div class="bar best" style="width:26.7%"><span>5 342</span></div></div></div>
     <div class="bar-row"><div class="lbl">Symfony PHP-FPM</div><div class="bars">
@@ -92,7 +92,7 @@
     <div class="bar-row"><div class="lbl">Hyperf + Swoole</div><div class="bars">
       <div class="bar base" style="width:63.6%"><span>3 562</span></div><div class="bar best" style="width:79.4%"><span>4 449</span></div></div></div>
     <div class="bar-row"><div class="lbl">Laravel Octane</div><div class="bars">
-      <div class="bar base" style="width:21.8%"><span>1 221</span></div><div class="bar best" style="width:38.3%"><span>2 144</span></div></div></div>
+      <div class="bar base" style="width:21.8%"><span>1 221</span></div><div class="bar best" style="width:53.8%"><span>3 011</span></div></div></div>
     <div class="bar-row"><div class="lbl">Symfony RoadRunner</div><div class="bars">
       <div class="bar base" style="width:42.9%"><span>2 403</span></div><div class="bar best" style="width:44.9%"><span>2 517</span></div></div></div>
     <div class="bar-row"><div class="lbl">Symfony PHP-FPM</div><div class="bars">
@@ -106,18 +106,19 @@
   <th class="n">Поиск, до</th><th class="n">Поиск, после</th><th class="n">Прирост</th><th class="n">p95 поиска, мс</th></tr></thead>
   <tbody>
     <tr><td>Hyperf + Swoole</td><td class="n">10 014</td><td class="n"><b>15 992</b> (W8)</td><td class="n">+60%</td><td class="n">17,7 → 12,5</td><td class="n">3 562</td><td class="n"><b>4 449</b> (W8)</td><td class="n">+25%</td><td class="n">137 → 98</td></tr>
-    <tr class="hl"><td>Laravel Octane</td><td class="n">2 111</td><td class="n">5 785 (W8)</td><td class="n">+174%</td><td class="n">61,4 → 19,0</td><td class="n">1 221</td><td class="n">2 144 (W16)</td><td class="n">+76%</td><td class="n">200 → 107</td></tr>
+    <tr class="hl"><td>Laravel Octane</td><td class="n">2 111</td><td class="n">6 090 (W8)</td><td class="n">+188%</td><td class="n">61,4 → 18,2</td><td class="n">1 221</td><td class="n">3 011 (W16)</td><td class="n">+147%</td><td class="n">200 → 75</td></tr>
     <tr><td>Symfony RoadRunner</td><td class="n">4 504</td><td class="n"><b>5 342</b> (W24)</td><td class="n">+19%</td><td class="n">25,6 → 22,2</td><td class="n">2 403</td><td class="n"><b>2 517</b> (W12)</td><td class="n">+5%</td><td class="n">98 → 91</td></tr>
     <tr><td>Symfony PHP-FPM</td><td class="n">3 038</td><td class="n"><b>3 875</b> (W12)</td><td class="n">+28%</td><td class="n">43,1 → 27,3</td><td class="n">1 489</td><td class="n"><b>1 702</b> (W24)</td><td class="n">+14%</td><td class="n">153 → 126</td></tr>
   </tbody>
 </table>
 <p>W — число воркеров (процессов) в варианте «после». Варианты «до» запущены с числом воркеров из compose-файлов проектов:
-Octane 12, Hyperf 12, RoadRunner 24, FPM 48. Все цифры взяты из одного контрольного раунда, в котором одновременно снимались CPU и память (раздел 3).
-Во всех 16 прогонах 0 ошибок.</p>
+Octane 12, Hyperf 12, RoadRunner 24, FPM 48. Все цифры взяты из контрольного раунда, в котором одновременно снимались CPU и память (раздел 3). Octane «после» — из отдельного замера
+после дооптимизации (раздел 5.7), на тех же ядрах и с той же методикой. Во всех прогонах 0 ошибок.</p>
 <p><b>Вывод.</b> До оптимизации порядок такой: Hyperf &gt; RoadRunner &gt; FPM &gt; Octane. Медленным Octane делали
 не Swoole и не Laravel как таковой, а настройки: сброс OPcache при старте воркера, лишние task-воркеры, отсутствие JIT
 и около 35 listener'ов и 9 middleware, которые Laravel собирает через контейнер на каждый запрос. После исправлений Octane
-второй по БД (в 1,49 раза быстрее FPM) и третий по поиску (в 1,26 раза быстрее FPM). PHP-FPM последний в обоих тестах.
+второй в обоих тестах: по БД в 1,57 раза быстрее FPM и на 14% быстрее RoadRunner, по поиску в 1,77 раза быстрее FPM и на 20% быстрее RoadRunner.
+На поиске Octane догнал RoadRunner после замены валидации Laravel и смены сборки PHP (раздел 5.7). PHP-FPM последний в обоих тестах.
 Hyperf заметно впереди: корутины, пул соединений и минимальный стек на запрос. После исправления частого перезапуска
 воркеров (раздел 7) он обрабатывает 16 тысяч запросов в секунду на четырёх потоках CPU.</p>
 
@@ -153,8 +154,9 @@ Hyperf заметно впереди: корутины, пул соединен�
 <h3>2.2. Что ещё одинаково для всех проектов</h3>
 <ul>
   <li><b>Окружение.</b> Docker 29.9, ядро Linux 7.0, одна docker-сеть <code>bench</code>, приложение публикует порт на <code>127.0.0.1</code>.
-    PHP 8.4: в образах Octane и Hyperf — 8.4.16 (базовый образ <code>hyperf/hyperf:8.4-alpine</code>), в образах Symfony — 8.4.28 (<code>php:8.4-*-alpine</code>).
-    Базовые образы выбраны самими проектами и не менялись.</li>
+    PHP 8.4. Hyperf — 8.4.16 из пакетов Alpine (базовый образ <code>hyperf/hyperf:8.4-alpine</code>, выбран проектом и не менялся).
+    Symfony — 8.4.28 из официального образа <code>php:8.4-*-alpine</code>. Octane до оптимизации был на <code>hyperf/hyperf</code> (8.4.16),
+    после — на официальном <code>php:8.4-fpm-alpine</code> (8.4.28), как Symfony: это одна из оптимизаций (раздел 5.7).</li>
   <li><b>Данные.</b> У каждого проекта своя база <code>c_&lt;project&gt;</code> и свой индекс <code>p_&lt;project&gt;</code>. Их создаёт само приложение при старте.
     В базу загружаются одни и те же 200 строк из <code>postgres-read-fixture.sql</code>, в индекс — одни и те же 200 документов из <code>search-fixture.py</code>.</li>
   <li><b>Сценарии.</b> БД: <code>postgres-read.js</code>, <code>GET /api/v1/products/{id}</code>, 100 виртуальных пользователей, 30 с.
@@ -189,8 +191,8 @@ Hyperf заметно впереди: корутины, пул соединен�
     <tr class="hl"><td>поиск</td><td class="n">8</td><td class="n">4 449</td><td class="n">400%</td><td class="n">1 112</td><td class="n">68 МиБ</td><td class="n">103 МиБ</td><td class="n">208%</td></tr>
     <tr><td rowspan="2">Octane до</td><td>БД</td><td class="n">12</td><td class="n">2 111</td><td class="n">397%</td><td class="n">532</td><td class="n">339 МиБ</td><td class="n">381 МиБ</td><td class="n">50%</td></tr>
     <tr><td>поиск</td><td class="n">12</td><td class="n">1 221</td><td class="n">398%</td><td class="n">307</td><td class="n">380 МиБ</td><td class="n">463 МиБ</td><td class="n">56%</td></tr>
-    <tr class="hl"><td rowspan="2">Octane после</td><td>БД</td><td class="n">8</td><td class="n">5 785</td><td class="n">399%</td><td class="n">1 450</td><td class="n">175 МиБ</td><td class="n">185 МиБ</td><td class="n">77%</td></tr>
-    <tr class="hl"><td>поиск</td><td class="n">16</td><td class="n">2 144</td><td class="n">400%</td><td class="n">536</td><td class="n">211 МиБ</td><td class="n">233 МиБ</td><td class="n">94%</td></tr>
+    <tr class="hl"><td rowspan="2">Octane после</td><td>БД</td><td class="n">8</td><td class="n">6 090</td><td class="n">399%</td><td class="n">1 526</td><td class="n">173 МиБ</td><td class="n">181 МиБ</td><td class="n">82%</td></tr>
+    <tr class="hl"><td>поиск</td><td class="n">16</td><td class="n">3 011</td><td class="n">399%</td><td class="n">755</td><td class="n">227 МиБ</td><td class="n">242 МиБ</td><td class="n">130%</td></tr>
     <tr><td rowspan="2">RoadRunner до</td><td>БД</td><td class="n">24</td><td class="n">4 504</td><td class="n">398%</td><td class="n">1 132</td><td class="n">396 МиБ</td><td class="n">502 МиБ</td><td class="n">107%</td></tr>
     <tr><td>поиск</td><td class="n">24</td><td class="n">2 403</td><td class="n">397%</td><td class="n">605</td><td class="n">488 МиБ</td><td class="n">621 МиБ</td><td class="n">101%</td></tr>
     <tr class="hl"><td rowspan="2">RoadRunner после</td><td>БД</td><td class="n">24</td><td class="n">5 342</td><td class="n">396%</td><td class="n">1 349</td><td class="n">462 МиБ</td><td class="n">650 МиБ</td><td class="n">80%</td></tr>
@@ -206,11 +208,12 @@ Hyperf заметно впереди: корутины, пул соединен�
 <ul>
   <li><b>Все проекты используют выделенные 4 потока полностью</b>: 393–400%, кроме исходного Hyperf в тесте БД. Поэтому RPS здесь — прямая мера того,
     сколько полезной работы фреймворк делает на единицу CPU. Колонка «RPS на 1 поток» показывает то же самое в нормированном виде.</li>
-  <li>На один поток CPU в тесте БД: Hyperf 4 049 запросов в секунду, Octane 1 450, RoadRunner 1 349, FPM 969. До оптимизации Octane давал
+  <li>На один поток CPU в тесте БД: Hyperf 4 049 запросов в секунду, Octane 1 526, RoadRunner 1 349, FPM 969.
+    На поиске: Hyperf 1 112, Octane 755, RoadRunner 637, FPM 426. До оптимизации Octane давал
     только 532: в 1,4 раза меньше, чем FPM, и в 5 раз меньше, чем Hyperf.</li>
   <li><b>Нагрузка на PostgreSQL на один запрос почти вдвое ниже</b> благодаря эмуляции prepared statements (раздел 4.2). На 1 000 RPS
     PostgreSQL тратил ~24% CPU у всех проектов, после — 13–15%:
-    Octane 23,7% → 13,3%, Hyperf 23,1% → 14,6%, RoadRunner 23,8% → 15,0%, FPM 24,4% → 13,9%.
+    Octane 23,7% → 13,5%, Hyperf 23,1% → 14,6%, RoadRunner 23,8% → 15,0%, FPM 24,4% → 13,9%.
     Поэтому у FPM и RoadRunner загрузка PostgreSQL упала при росте RPS.</li>
   <li>Исходный Hyperf в тесте БД недогружал CPU (372%): каждые несколько секунд один из воркеров перезапускался и до 3 секунд не принимал запросы (раздел 7).</li>
 </ul>
@@ -222,7 +225,7 @@ Hyperf заметно впереди: корутины, пул соединен�
   <li><b>RoadRunner потребляет больше всех</b>: 435–650 МиБ. Каждый из 12–24 воркеров — отдельный PHP-процесс, запущенный через <code>exec</code>
     (без copy-on-write с master), с полностью загруженным ядром Symfony. Плюс сам Go-процесс <code>rr</code>. Память растёт почти линейно с числом воркеров:
     241 МиБ в покое на 12 воркерах и 462 МиБ на 24. С JIT каждый воркер держит ещё и свой скомпилированный код, поэтому «после» на 24 воркерах памяти больше, чем «до».</li>
-  <li><b>Octane после оптимизации потребляет в 2 раза меньше</b>: 381–463 → 185–233 МиБ. Основная экономия — от отключения лишних task-воркеров
+  <li><b>Octane после оптимизации потребляет в 2 раза меньше</b>: 381–463 → 181–242 МиБ. Основная экономия — от отключения лишних task-воркеров
     (раздел 5.2) и от того, что воркеров стало меньше.</li>
   <li>Ни один проект не приблизился к ограничениям: по памяти узких мест в этом тесте нет. Если важен расход памяти, стоит смотреть на Hyperf и FPM.</li>
 </ul>
@@ -296,7 +299,7 @@ RoadRunner <code>max_jobs</code>, FPM <code>pm.max_requests</code>. Для пр�
   </tbody>
 </table>
 <p>Дальше, уже на итоговой раскладке с 4 потоками: объединение listener'ов в один <code>PrepareSandbox</code> дало 4 971 → 5 237 (+5%),
-эмуляция prepare 5 256 → 5 844 (+11%). Контрольный раунд: <b>5 785 RPS</b> по БД и <b>2 144 RPS</b> по поиску.</p>
+эмуляция prepare 5 256 → 5 844 (+11%). Контрольный раунд: 5 785 RPS по БД и 2 144 по поиску. После дооптимизации (раздел 5.7): <b>6 090 RPS</b> по БД и <b>3 011 RPS</b> по поиску.</p>
 
 <h3>5.1. <code>clear_opcache=false</code> <span class="tag pos">критично</span></h3>
 <p>По умолчанию Octane вызывает <code>opcache_reset()</code> в каждом воркере при старте (<code>swoole.clear_opcache</code>). OPcache общий для всех воркеров,
@@ -372,19 +375,79 @@ HttpKernel, LogManager, PipelineHub, CacheManager, Router и ValidationFactory, 
 <p><code>TrimStrings</code>, <code>ConvertEmptyStringsToNull</code>, <code>ValidatePostSize</code> и <code>ValidatePathEncoding</code> оставлены: они влияют на поведение API.</p>
 <div class="note"><b>CORS.</b> Если API вызывают из браузера с другого домена, <code>HandleCors</code> нужно вернуть. По замерам это стоит несколько процентов.</div>
 
-<h3>5.7. Число воркеров</h3>
+<h3>5.7. Дооптимизация: валидация поиска и сборка образа <span class="tag pos">поиск +37%, БД +3%</span></h3>
+<p>После контрольного раунда Octane выигрывал у RoadRunner по БД, но проигрывал по поиску (2 144 против 2 517). Код поиска у них совпадает построчно:
+адаптер OpenSearch, фабрика клиента, use case и доменные классы одинаковые. Поэтому разница искалась замерами CPU на запрос внутри процесса,
+без HTTP-сервера (<code>Kernel::handle</code>, один поток, 2 000 итераций после прогрева):</p>
+<table>
+  <thead><tr><th>Что измерялось</th><th class="n">Laravel</th><th class="n">Symfony</th></tr></thead>
+  <tbody>
+    <tr><td>Маршрут чтения по id (БД)</td><td class="n">~194 мкс</td><td class="n">~120 мкс</td></tr>
+    <tr><td>Маршрут поиска</td><td class="n">~815 мкс</td><td class="n">~485 мкс</td></tr>
+    <tr><td>— из них проверка <code>q</code> и <code>limit</code></td><td class="n"><b>~255 мкс</b> (валидатор ~190 + FormRequest ~65)</td><td class="n">~15 мкс</td></tr>
+    <tr><td>— из них поиск, hydrate, <code>json_encode</code> (общий код)</td><td class="n">~375 мкс</td><td class="n">~310 мкс</td></tr>
+    <tr><td>Пустой маршрут (сам фреймворк)</td><td class="n">~128 мкс</td><td class="n">—</td></tr>
+  </tbody>
+</table>
+<p>Тест БД Octane выигрывает, хотя Laravel внутри процесса тяжелее, потому что HTTP-сервер Swoole дешевле связки RoadRunner: Go-сервер,
+передача запроса через pipe, сборка PSR-7 и конвертация в HttpFoundation. На маршруте чтения валидации нет, и этого запаса хватает.
+На поиске к разнице добавляются ~255 мкс валидации и ~50 мкс общего кода, и запаса уже не хватает.</p>
+<p><b>Общий код медленнее из-за сборки.</b> Один и тот же код поиска запускался на PHP обоих образов (матрица 2×2, CPU на запрос):</p>
+<table style="width:auto">
+  <thead><tr><th>PHP образа \ зависимости</th><th class="n">Guzzle 8.6 / psr7 3.6</th><th class="n">Guzzle 7.17 / psr7 2.13</th><th class="n"><code>json_encode</code> 20 товаров</th></tr></thead>
+  <tbody>
+    <tr><td>8.4.16, пакеты Alpine (<code>hyperf/hyperf</code>)</td><td class="n">334 мкс</td><td class="n">302 мкс</td><td class="n">30 мкс</td></tr>
+    <tr><td>8.4.28, официальный <code>php:8.4-alpine</code></td><td class="n">319 мкс</td><td class="n">290 мкс</td><td class="n">21 мкс</td></tr>
+  </tbody>
+</table>
+<p>Отсюда три изменения:</p>
+<ol>
+  <li><b>Валидация поиска без валидатора Laravel.</b> FormRequest <code>SearchProductsRequest</code> заменён на класс <code>app/Adapter/In/Http/Request/SearchProductsQuery.php</code>.
+    Он проверяет те же правила (<code>q: sometimes|string|max:255</code>, <code>limit: sometimes|integer|min:1|max:100</code>) с той же семантикой Laravel:
+    длина строк через <code>mb_strlen</code>, массивы по <code>count</code>, <code>limit</code> сравнивается как число, пустое значение после <code>ConvertEmptyStringsToNull</code> —
+    это ошибка. Тексты ошибок — стандартные сообщения Laravel, ответ 422 в том же формате. Ответы старого и нового варианта сравнены на 30 запросах
+    (граничные значения, массивы, кириллица на 255/256 символов) и совпали. В <code>tests/Feature/CatalogValidationTest.php</code> добавлены 9 таких случаев:
+    они проходят и на старом образе с FormRequest, и на новом.</li>
+  <li><b>Официальный образ PHP.</b> <code>Dockerfile</code> переведён с <code>hyperf/hyperf:8.4-alpine</code> на <code>php:8.4-fpm-alpine</code>, тот же базовый образ, что у Symfony.
+    Swoole 6.2.2 собирается из исходников PECL (<code>--enable-openssl --enable-sockets</code>), плюс <code>pdo_pgsql</code>, <code>pcntl</code>, <code>sockets</code>.
+    <code>docker/php.ini</code> копируется в <code>/usr/local/etc/php/conf.d/</code>.</li>
+  <li><b>Guzzle 7 вместо 8.</b> В <code>composer.json</code> <code>guzzlehttp/guzzle: ^7.9</code> вместо <code>^8.6</code> (Laravel 13 поддерживает обе ветки, Symfony-проекты используют 7).
+    В lock-файле изменились только <code>guzzle</code>, <code>psr7</code>, <code>promises</code> и два полифилла.</li>
+</ol>
+<table>
+  <thead><tr><th>Вариант (БД — 8 воркеров, поиск — 16)</th><th class="n">БД, RPS</th><th class="n">p95, мс</th><th class="n">Поиск, RPS</th><th class="n">p95, мс</th></tr></thead>
+  <tbody>
+    <tr><td>A. Оптимизированный Octane (FormRequest, PHP из Alpine, Guzzle 8)</td><td class="n">5 972</td><td class="n">18,4</td><td class="n">2 156 / 2 190</td><td class="n">104–107</td></tr>
+    <tr><td>A + официальный PHP</td><td class="n">6 175</td><td class="n">17,8</td><td class="n">2 298</td><td class="n">101,6</td></tr>
+    <tr><td>B. A + ручная валидация</td><td class="n">5 925</td><td class="n">18,5</td><td class="n">2 700</td><td class="n">81,9</td></tr>
+    <tr><td>C. B + Guzzle 7</td><td class="n">5 877</td><td class="n">18,6</td><td class="n">2 833</td><td class="n">78,5</td></tr>
+    <tr><td>D. B + официальный PHP</td><td class="n">6 116</td><td class="n">18,0</td><td class="n">2 890</td><td class="n">76,6</td></tr>
+    <tr><td>E. B + официальный PHP + Guzzle 7</td><td class="n">6 119 / 6 116</td><td class="n">17,9</td><td class="n">2 999 / 2 996</td><td class="n">74,1</td></tr>
+    <tr class="hl"><td>Итоговый образ, собранный из проекта (= E)</td><td class="n">6 090</td><td class="n">18,2</td><td class="n">3 011</td><td class="n">75,2</td></tr>
+  </tbody>
+</table>
+<p>Ручная валидация даёт +25% на поиске и не влияет на БД: на маршруте чтения валидации нет. Официальный PHP даёт +3% на БД и +7% на поиске,
+Guzzle 7 ещё около +4–5% на поиске. Вместе поиск вырос на 37% (2 190 → 3 011), и Octane обогнал RoadRunner (2 517) на 20%.
+Для E подбор воркеров на поиске: 12 → 2 984, 16 → 2 996, 24 → 3 008 RPS, лучший p95 на 16. На БД: 6 → 5 925, 8 → 6 116, 12 → 5 886.
+Память не изменилась: 181 МиБ на БД и 242 МиБ на поиске.</p>
+<div class="note"><b>Насколько это честно по отношению к другим проектам.</b> Это правка кода приложения, а не только настройка фреймворка:
+штатная валидация Laravel заменена ручной проверкой с тем же поведением. Symfony-проектам такая правка не нужна: Symfony Validator на этой проверке стоит ~15 мкс.
+Смена образа PHP и версии Guzzle выравнивает Octane с Symfony, которые изначально собирались на официальном PHP и Guzzle 7.
+Цифры «до» этих трёх правок приведены в строке A.</div>
+
+<h3>5.8. Число воркеров</h3>
 <p>До оптимизации число воркеров почти не влияло: 8 воркеров — 2 115 / 1 223 RPS, 12 воркеров — 2 111 / 1 221. После оптимизации для БД лучше всего 8 воркеров
 (2 на поток), для поиска 16 (4 на поток): поиск дольше ждёт ответа OpenSearch, а Octane синхронный. На поиске 8 воркеров дают 2 041 RPS, 16 — 2 144.</p>
 
-<h3>5.8. Проверено и не дало эффекта</h3>
+<h3>5.9. Проверено и не дало эффекта</h3>
 <ul>
   <li>SWOOLE_BASE вместо SWOOLE_PROCESS, <code>dispatch_mode</code> 1 и 3: 4 924–4 979 против 4 986 RPS, p95 хуже.</li>
   <li>Голый Guzzle <code>HandlerStack</code> (только CurlHandler и prepare_body) для клиента OpenSearch: 3 076 против 3 093–3 120 RPS.
     SDK вызывает клиента через PSR-18 <code>sendRequest</code>, и middleware Guzzle там почти ничего не стоят.</li>
-  <li>Замена FormRequest на ручную валидацию: FormRequest занимает ~10% CPU поиска, но замена дала +1,7%. Это штатный путь валидации, оставлен как есть.</li>
+  <li><code>new JsonResponse</code> вместо хелпера <code>response()->json()</code>: ~15 мкс на запрос внутри процесса (1–2% под нагрузкой). Не менялось: это штатный способ.</li>
   <li><code>--max-requests</code> 200 000 вместо 10 000: без эффекта (раздел 4.3).</li>
 </ul>
-<p class="muted">Профиль excimer поиска после оптимизации (ещё до исправления фикстуры): hydrate ~30%, клиент OpenSearch с Guzzle ~28%, FormRequest ~10%,
+<p class="muted">Профиль excimer поиска после оптимизации (ещё до исправления фикстуры): hydrate ~30%, клиент OpenSearch с Guzzle ~28%, FormRequest ~10% (под JIT профиль сильно занижал валидацию, см. раздел 5.7),
 остальной Laravel (контейнер, pipeline, события) — единицы процентов. При JIT excimer распределяет сэмплы по функциям неточно,
 поэтому цифры ориентировочные.</p>
 
@@ -469,7 +532,7 @@ fi</pre>
 
 <h2>9. Проверка корректности</h2>
 <ul>
-  <li>Тесты Octane (<code>phpunit</code>): OK, 4 теста.</li>
+  <li>Тесты Octane (<code>phpunit</code>): OK, 13 тестов, включая 9 новых на валидацию поиска. Они проходят и на старом образе с FormRequest.</li>
   <li>На оптимизированных образах всех четырёх проектов коды ответов совпадают с исходными: <code>200</code> для существующего товара,
     <code>404</code> для отсутствующего, <code>422</code> на невалидные входные данные при чтении и поиске и на невалидный POST.</li>
   <li>Запись через POST с эмуляцией prepare: boolean и int round-trip корректны во всех проектах.</li>
@@ -491,6 +554,7 @@ Hyperf и Symfony такой запрос принимают. Если пове�
     <tr><td>Перезапуск воркеров Hyperf</td><td><code>SWOOLE_MAX_REQUEST</code> (по умолчанию 200 000). Если появится утечка памяти, можно снизить, но лучше выше 50 000.</td></tr>
     <tr><td>Эмуляция prepare</td><td>Включена по умолчанию, отключается <code>DB_EMULATE_PREPARES=false</code>. С PgBouncer в transaction mode эмуляция наоборот удобнее.</td></tr>
     <tr><td>Preload в FPM</td><td>После деплоя нового кода нужен перезапуск php-fpm (так и происходит при пересоздании контейнера). Отключение: <code>PRELOAD=0</code>.</td></tr>
+    <tr><td>Валидация поиска в Octane</td><td>Новый параметр поиска нужно добавить в <code>SearchProductsQuery</code> и в тесты; остальные эндпоинты по-прежнему на FormRequest.</td></tr>
     <tr><td>Listener'ы Octane</td><td>При добавлении сессий, auth, очередей или view вернуть соответствующие listener'ы в <code>PrepareSandbox::LISTENERS</code>.</td></tr>
   </tbody>
 </table>
@@ -500,7 +564,9 @@ Hyperf и Symfony такой запрос принимают. Если пове�
   <thead><tr><th>Проект</th><th>Файлы</th></tr></thead>
   <tbody>
     <tr><td>Laravel Octane</td><td><code>config/octane.php</code>, <code>config/database.php</code>, <code>bootstrap/app.php</code>, <code>app/Providers/AppServiceProvider.php</code>,
-      <code>app/Octane/PrepareSandbox.php</code> (новый), <code>docker/php.ini</code> (новый), <code>Dockerfile</code></td></tr>
+      <code>app/Octane/PrepareSandbox.php</code> (новый), <code>app/Adapter/In/Http/Controller/ProductController.php</code>,
+      <code>app/Adapter/In/Http/Request/SearchProductsQuery.php</code> (новый, вместо <code>SearchProductsRequest.php</code>), <code>tests/Feature/CatalogValidationTest.php</code>,
+      <code>docker/php.ini</code> (новый), <code>Dockerfile</code> (официальный PHP + Swoole из PECL), <code>composer.json</code>, <code>composer.lock</code> (Guzzle 7)</td></tr>
     <tr><td>Hyperf</td><td><code>config/autoload/server.php</code>, <code>config/autoload/databases.php</code>, <code>docker/php/prod.ini</code>, <code>compose.prod.yaml</code></td></tr>
     <tr><td>Symfony FPM</td><td><code>docker/start.sh</code>, <code>src/Adapter/Out/Persistence/PostgreSQL/ConnectionFactory.php</code>, <code>loadtests/search-fixture.py</code></td></tr>
     <tr><td>Symfony RoadRunner</td><td><code>docker/php.ini</code>, <code>src/Adapter/Out/Persistence/PostgreSQL/ConnectionFactory.php</code>, <code>loadtests/search-fixture.py</code></td></tr>
