@@ -17,7 +17,8 @@ use function Hyperf\Support\env;
 return [
     // To disable hyperf/metric temporarily, set default driver to noop.
     'default' => env('METRIC_DRIVER', 'prometheus'),
-    'use_standalone_process' => env('METRIC_USE_STANDALONE_PROCESS', true),
+    // The standalone metric process has nothing to export with the noop driver.
+    'use_standalone_process' => env('METRIC_DRIVER', 'prometheus') !== 'noop' && env('METRIC_USE_STANDALONE_PROCESS', true),
     'enable_default_metric' => env('METRIC_ENABLE_DEFAULT_METRIC', true),
     'enable_command_metric' => false,
     'default_metric_interval' => (float) env('DEFAULT_METRIC_INTERVAL', 5),

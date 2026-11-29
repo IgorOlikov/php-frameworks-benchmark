@@ -283,3 +283,56 @@ idle F2-octane-best2-W8 app:cpu=0% mem_avg=173MiB mem_max=174MiB
 pg F2-octane-best2-W8 app:cpu=399% mem_avg=150MiB mem_max=181MiB db:cpu=82% mem_avg=90MiB mem_max=90MiB
 idle F2-octane-best2-W16 app:cpu=0% mem_avg=227MiB mem_max=227MiB
 os F2-octane-best2-W16 app:cpu=399% mem_avg=241MiB mem_max=242MiB db:cpu=130% mem_avg=2594MiB mem_max=2595MiB
+=== HYPERF VARIANTS + ASSERTIONS CHECK + FINAL (layout v3)
+idle Y-best-W8 app:cpu=0% mem_avg=45MiB mem_max=45MiB
+pg Y-best-W8 app:cpu=395% mem_avg=69MiB mem_max=71MiB db:cpu=235% mem_avg=214MiB mem_max=215MiB
+idle Y-best-W8 app:cpu=1% mem_avg=67MiB mem_max=67MiB
+os Y-best-W8 app:cpu=399% mem_avg=98MiB mem_max=100MiB db:cpu=206% mem_avg=2596MiB mem_max=2596MiB
+idle Y-H1-validation-W8 app:cpu=0% mem_avg=45MiB mem_max=45MiB
+pg Y-H1-validation-W8 app:cpu=395% mem_avg=68MiB mem_max=70MiB db:cpu=233% mem_avg=210MiB mem_max=211MiB
+idle Y-H1-validation-W8 app:cpu=1% mem_avg=66MiB mem_max=66MiB
+os Y-H1-validation-W8 app:cpu=399% mem_avg=92MiB mem_max=94MiB db:cpu=266% mem_avg=2595MiB mem_max=2596MiB
+idle Y-H2-nometric-W8 app:cpu=0% mem_avg=43MiB mem_max=43MiB
+pg Y-H2-nometric-W8 app:cpu=375% mem_avg=62MiB mem_max=62MiB db:cpu=280% mem_avg=207MiB mem_max=207MiB
+idle Y-H2-nometric-W8 app:cpu=0% mem_avg=61MiB mem_max=61MiB
+os Y-H2-nometric-W8 app:cpu=399% mem_avg=89MiB mem_max=89MiB db:cpu=290% mem_avg=2595MiB mem_max=2596MiB
+idle Y-H3-officialphp-W8 app:cpu=0% mem_avg=42MiB mem_max=42MiB
+pg Y-H3-officialphp-W8 app:cpu=396% mem_avg=57MiB mem_max=58MiB db:cpu=0% mem_avg=73MiB mem_max=74MiB
+idle Y-H3-officialphp-W8 app:cpu=0% mem_avg=57MiB mem_max=57MiB
+os Y-H3-officialphp-W8 app:cpu=398% mem_avg=81MiB mem_max=81MiB db:cpu=303% mem_avg=2596MiB mem_max=2596MiB
+idle Y-H3-officialphp-W8-r2 app:cpu=0% mem_avg=42MiB mem_max=42MiB
+pg Y-H3-officialphp-W8-r2 app:cpu=372% mem_avg=56MiB mem_max=57MiB db:cpu=281% mem_avg=206MiB mem_max=207MiB
+idle Y-H3-officialphp-W8-r2 app:cpu=0% mem_avg=55MiB mem_max=55MiB
+os Y-H3-officialphp-W8-r2 app:cpu=398% mem_avg=82MiB mem_max=83MiB db:cpu=302% mem_avg=2596MiB mem_max=2596MiB
+idle Y-H2-nometric-W8-r2 app:cpu=0% mem_avg=43MiB mem_max=43MiB
+pg Y-H2-nometric-W8-r2 app:cpu=375% mem_avg=61MiB mem_max=62MiB db:cpu=281% mem_avg=201MiB mem_max=201MiB
+idle Y-H2-nometric-W8-r2 app:cpu=0% mem_avg=60MiB mem_max=60MiB
+os Y-H2-nometric-W8-r2 app:cpu=399% mem_avg=88MiB mem_max=89MiB db:cpu=291% mem_avg=2596MiB mem_max=2596MiB
+idle Y-H4-rawhttp-W8 app:cpu=0% mem_avg=47MiB mem_max=47MiB
+os Y-H4-rawhttp-W8 app:cpu=392% mem_avg=64MiB mem_max=65MiB db:cpu=376% mem_avg=2596MiB mem_max=2596MiB
+idle Y-H4-rawhttp-W8-r2 app:cpu=0% mem_avg=60MiB mem_max=61MiB
+os Y-H4-rawhttp-W8-r2 app:cpu=392% mem_avg=66MiB mem_max=66MiB db:cpu=377% mem_avg=2596MiB mem_max=2596MiB
+idle Z-octane-noassert-W8 app:cpu=0% mem_avg=173MiB mem_max=173MiB
+pg Z-octane-noassert-W8 app:cpu=399% mem_avg=149MiB mem_max=181MiB db:cpu=83% mem_avg=90MiB mem_max=90MiB
+idle Z-octane-noassert-W16 app:cpu=0% mem_avg=226MiB mem_max=226MiB
+os Z-octane-noassert-W16 app:cpu=399% mem_avg=240MiB mem_max=241MiB db:cpu=130% mem_avg=2595MiB mem_max=2596MiB
+idle Z-sfrr-noassert-W24 app:cpu=0% mem_avg=462MiB mem_max=462MiB
+pg Z-sfrr-noassert-W24 app:cpu=396% mem_avg=642MiB mem_max=652MiB db:cpu=80% mem_avg=119MiB mem_max=119MiB
+idle Z-sfrr-noassert-W12 app:cpu=0% mem_avg=240MiB mem_max=240MiB
+os Z-sfrr-noassert-W12 app:cpu=395% mem_avg=430MiB mem_max=432MiB db:cpu=118% mem_avg=2595MiB mem_max=2596MiB
+idle Z-sffpm-noassert-W12 app:cpu=0% mem_avg=31MiB mem_max=31MiB
+pg Z-sffpm-noassert-W12 app:cpu=400% mem_avg=43MiB mem_max=44MiB db:cpu=55% mem_avg=97MiB mem_max=97MiB
+idle Z-sffpm-noassert-W24 app:cpu=0% mem_avg=35MiB mem_max=36MiB
+os Z-sffpm-noassert-W24 app:cpu=400% mem_avg=87MiB mem_max=87MiB db:cpu=77% mem_avg=2595MiB mem_max=2596MiB
+idle F3-hyperf-best2-W6 app:cpu=0% mem_avg=39MiB mem_max=39MiB
+pg F3-hyperf-best2-W6 app:cpu=372% mem_avg=53MiB mem_max=53MiB db:cpu=279% mem_avg=184MiB mem_max=184MiB
+idle F3-hyperf-best2-W6 app:cpu=0% mem_avg=52MiB mem_max=52MiB
+os F3-hyperf-best2-W6 app:cpu=398% mem_avg=77MiB mem_max=77MiB db:cpu=303% mem_avg=2596MiB mem_max=2596MiB
+idle F3-hyperf-best2-W8 app:cpu=0% mem_avg=42MiB mem_max=42MiB
+pg F3-hyperf-best2-W8 app:cpu=373% mem_avg=56MiB mem_max=57MiB db:cpu=279% mem_avg=210MiB mem_max=211MiB
+idle F3-hyperf-best2-W8 app:cpu=0% mem_avg=55MiB mem_max=56MiB
+os F3-hyperf-best2-W8 app:cpu=398% mem_avg=83MiB mem_max=84MiB db:cpu=302% mem_avg=2596MiB mem_max=2597MiB
+idle F3-hyperf-best2-W12 app:cpu=0% mem_avg=48MiB mem_max=49MiB
+pg F3-hyperf-best2-W12 app:cpu=377% mem_avg=65MiB mem_max=66MiB db:cpu=281% mem_avg=247MiB mem_max=248MiB
+idle F3-hyperf-best2-W12 app:cpu=0% mem_avg=64MiB mem_max=64MiB
+os F3-hyperf-best2-W12 app:cpu=399% mem_avg=97MiB mem_max=98MiB db:cpu=305% mem_avg=2596MiB mem_max=2596MiB

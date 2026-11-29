@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Adapter\In\Http\Controller;
 
 use App\Adapter\In\Http\Request\CreateProductRequest;
-use App\Adapter\In\Http\Request\SearchProductsRequest;
+use App\Adapter\In\Http\Request\SearchProductsQuery;
 use App\Application\Catalog\DTO\CreateProductInput;
 use App\Application\Ports\In\CreateProductUseCaseInterface;
 use App\Application\Ports\In\GetProductUseCaseInterface;
@@ -13,6 +13,7 @@ use App\Application\Ports\In\SearchProductsUseCaseInterface;
 use Hyperf\HttpServer\Annotation\Controller;
 use Hyperf\HttpServer\Annotation\GetMapping;
 use Hyperf\HttpServer\Annotation\PostMapping;
+use Hyperf\HttpServer\Contract\RequestInterface;
 use Hyperf\HttpServer\Contract\ResponseInterface as HttpResponse;
 use Psr\Http\Message\ResponseInterface;
 
@@ -50,12 +51,12 @@ final class ProductController
     }
 
     #[GetMapping(path: '')]
-    public function search(SearchProductsRequest $request): ResponseInterface
+    public function search(RequestInterface $request): ResponseInterface
     {
-        $input = $request->validated();
+        $query = SearchProductsQuery::fromRequest($request);
 
         return $this->response->json([
-            'data' => $this->searchProducts->execute($input['q'] ?? '', (int) ($input['limit'] ?? 20)),
+            'data' => $this->searchProducts->execute($query->q, $query->limit),
         ]);
     }
 }
