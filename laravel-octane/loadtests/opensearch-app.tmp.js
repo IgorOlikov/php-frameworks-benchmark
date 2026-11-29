@@ -3,6 +3,8 @@ import { check } from 'k6';
 
 const baseUrl = __ENV.BASE_URL || 'http://app:9501';
 const expectedHits = __ENV.EXPECTED_HITS;
+// /api/v1/products (OpenSearch SDK) or /api/v1/native/products (native HTTP client)
+const searchPath = __ENV.SEARCH_PATH || '/api/v1/products';
 
 export const options = {
     scenarios: {
@@ -20,7 +22,7 @@ export const options = {
 };
 
 export default function () {
-    const response = http.get(`${baseUrl}/api/v1/products?q=Saturation&limit=20`, {
+    const response = http.get(`${baseUrl}${searchPath}?q=Saturation&limit=20`, {
         tags: { name: 'opensearch_app' },
     });
     check(response, { 'search returned expected results': hasExpectedResults });

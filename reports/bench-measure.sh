@@ -1,5 +1,5 @@
 #!/bin/sh
-# usage: bench-measure.sh LABEL pg|os   (app must be running via bench-app.sh)
+# usage: bench-measure.sh LABEL pg|os|osn   (app must be running via bench-app.sh)
 # Records idle memory, runs an 8 s warmup, then the k6 measurement while bench-mon.py samples CPU/memory from cgroups.
 B=$(cd "$(dirname "$0")" && pwd); L=$1; T=$2
 APP=bench-app; docker ps --format '{{.Names}}' | grep -q '^bench-web$' && APP=bench-app,bench-web

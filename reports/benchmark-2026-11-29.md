@@ -42,6 +42,33 @@
 - Самые экономные по памяти — Hyperf и FPM; RoadRunner растёт почти линейно с числом воркеров (exec-процессы без copy-on-write).
 - Скрипты: `bench-measure.sh` (прогрев + k6 + мониторинг), `bench-mon.py` (CPU/память из cgroup).
 
+## Поиск: OpenSearch SDK и native HTTP client
+
+Во все проекты добавлен второй эндпоинт поиска `GET /api/v1/native/products` — тот же use case, валидация и ответ, что у
+`GET /api/v1/products`, но запрос к OpenSearch идёт не через opensearch-php SDK и Guzzle, а через `Native\NativeHttpClient`:
+HTTP/1.1 keep-alive поверх PHP stream-сокета (Content-Length/chunked, HEAD, Connection: close, только http://).
+Тело запроса и гидрация вынесены в общий `OpenSearchProductDocument`, поэтому оба адаптера шлют и читают одинаковый JSON.
+
+- Hyperf: пул `NativeHttpClientPool` на `Swoole\Coroutine\Channel` (соединение на корутину, сокет под SWOOLE_HOOK_ALL).
+- Octane и RoadRunner: один клиент на воркер.
+- PHP-FPM: persistent-сокет (`STREAM_CLIENT_PERSISTENT`), живёт между запросами FPM-процесса — без прокси nginx.
+- Перед повторным использованием соединения `stream_select` проверяет, что на нём нет непрочитанных байтов и EOF.
+
+Стоимость одного запроса к OpenSearch (CPU, с json_decode): SDK+Guzzle ~230–270 мкс (Hyperf с PoolHandler ~200), curl с переиспользованием 91,
+новый curl через прокси nginx 183, Swoole Coroutine\Http\Client 104, PHP stream-сокет 58 (68 в корутине).
+
+| Проект | OpenSearch SDK | native HTTP client | Прирост | CPU OpenSearch | Воркеры native |
+|---|---:|---:|---:|---:|---|
+| Hyperf | 6 494 | **9 131** | +41% | 303% → 356% (предел OpenSearch) | 8, пул 16 |
+| Laravel Octane | 2 920 | **3 919** | +34% | 128% → 158% | 12 |
+| Symfony RoadRunner | 2 521 | **3 400** | +35% | 115% → 148% | 24 |
+| Symfony PHP-FPM | 1 703 | **2 603** | +53% | 76% → 110% | 12 |
+
+Обе версии измерены в одной серии на одних образах. Проверки: тесты клиента против настоящего TCP-сервера и адаптера (Octane 30, Hyperf 30,
+Symfony по 17 тестов — в Symfony добавлен PHPUnit); ответы SDK- и native-эндпоинтов побайтно совпадают на 35 запросах в каждом проекте;
+после перезапуска OpenSearch 40/40 запросов успешны во всех проектах.
+Ограничения: только http://, без TLS, авторизации, балансировки по узлам и ретраев (кроме повторной отправки на закрытом соединении).
+
 ## Что изменено
 
 ### Все проекты

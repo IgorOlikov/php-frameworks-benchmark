@@ -6,6 +6,7 @@ namespace App\Http;
 
 use App\Application\Catalog\DTO\CreateProductInput;
 use App\Application\Catalog\UseCase\{CreateProductUseCase, GetProductUseCase, SearchProductsUseCase};
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\{JsonResponse, Request};
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -31,6 +32,16 @@ final class ProductController
             return $error;
         }
         return new JsonResponse(['data' => $search->execute($params['q'] ?? '', (int) ($params['limit'] ?? 20))]);
+    }
+
+    /** Same query, validation and response as search(), but over the native HTTP client instead of the SDK. */
+    #[Route('/api/v1/native/products', methods: ['GET'])]
+    public function nativeSearch(
+        Request $request,
+        #[Autowire(service: 'app.search_products.native')] SearchProductsUseCase $search,
+        ValidatorInterface $validator,
+    ): JsonResponse {
+        return $this->search($request, $search, $validator);
     }
 
     #[Route('/api/v1/products/{id}', methods: ['GET'])]

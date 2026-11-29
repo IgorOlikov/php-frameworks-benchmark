@@ -155,6 +155,7 @@ return [
         \App\Application\Ports\In\GetProductUseCaseInterface::class,
         \App\Application\Ports\In\SearchProductsUseCaseInterface::class,
         \App\Application\Ports\Out\ProductRepositoryInterface::class,
+        \App\Providers\AppServiceProvider::NATIVE_SEARCH,
     ],
 
     'flush' => [

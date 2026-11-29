@@ -1,7 +1,11 @@
 #!/bin/sh
-# usage: k6.sh pg|os LABEL DURATION [VUS]
+# usage: k6.sh pg|os|osn LABEL DURATION [VUS]
 T=$1; L=$2; D=$3; J=$(cd "$(dirname "$0")" && pwd)/k6.json
-if [ $T = pg ]; then SCR=postgres-read.js; V=${4:-100}; X=""; else SCR=opensearch-app.tmp.js; V=${4:-200}; X="-e EXPECTED_HITS=20"; fi
+case $T in
+  pg)  SCR=postgres-read.js; V=${4:-100}; X="";;
+  os)  SCR=opensearch-app.tmp.js; V=${4:-200}; X="-e EXPECTED_HITS=20";;                                   # OpenSearch SDK
+  osn) SCR=opensearch-app.tmp.js; V=${4:-200}; X="-e EXPECTED_HITS=20 -e SEARCH_PATH=/api/v1/native/products";; # native HTTP client
+esac
 taskset -c 2,5,8,11 k6 run --quiet --summary-export=$J -e BASE_URL=http://127.0.0.1:9601 -e VUS=$V -e DURATION=$D $X \
   /opt/php-frameworks-benchmark/laravel-octane/loadtests/$SCR >/dev/null 2>&1
 python3 -c "

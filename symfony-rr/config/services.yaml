@@ -18,6 +18,23 @@ services:
         refresh: '%env(bool:OPENSEARCH_REFRESH)%'
         connect_timeout: 3
         timeout: 5
+  # GET /api/v1/native/products: the search use case over the native HTTP client instead of the SDK.
+  App\Adapter\Out\Search\OpenSearch\Native\NativeHttpClient:
+    arguments:
+      $baseUrl: '%env(OPENSEARCH_HOST)%'
+      $connectTimeout: 3
+      $timeout: 5
+      # RoadRunner workers are long-running: the client object keeps its connection between requests.
+      $persistent: false
+  App\Adapter\Out\Search\OpenSearch\Native\NativeHttpTransport: '@App\Adapter\Out\Search\OpenSearch\Native\NativeHttpClient'
+  App\Adapter\Out\Search\OpenSearch\Native\NativeOpenSearchProductSearch:
+    arguments:
+      $index: '%env(OPENSEARCH_PRODUCT_INDEX)%'
+      $refresh: '%env(bool:OPENSEARCH_REFRESH)%'
+  app.search_products.native:
+    class: App\Application\Catalog\UseCase\SearchProductsUseCase
+    arguments:
+      $search: '@App\Adapter\Out\Search\OpenSearch\Native\NativeOpenSearchProductSearch'
   PDO:
     class: PDO
     factory: ['App\Adapter\Out\Persistence\PostgreSQL\ConnectionFactory', 'create']

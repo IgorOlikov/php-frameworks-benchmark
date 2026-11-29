@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use App\Adapter\Out\Persistence\PostgreSQL\PostgreSQLProductRepository;
+use App\Adapter\Out\Search\OpenSearch\Native\NativeOpenSearchProductSearch;
+use App\Adapter\Out\Search\OpenSearch\Native\NativeOpenSearchProductSearchFactory;
 use App\Adapter\Out\Search\OpenSearch\OpenSearchProductSearch;
 use App\Application\Catalog\UseCase\CreateProductUseCase;
 use App\Application\Catalog\UseCase\GetProductUseCase;
@@ -19,4 +21,5 @@ return [
     SearchProductsUseCaseInterface::class => SearchProductsUseCase::class,
     ProductRepositoryInterface::class => PostgreSQLProductRepository::class,
     ProductSearchInterface::class => OpenSearchProductSearch::class,
+    NativeOpenSearchProductSearch::class => NativeOpenSearchProductSearchFactory::class,
 ];
