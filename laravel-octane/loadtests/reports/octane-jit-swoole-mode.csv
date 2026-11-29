@@ -1,0 +1,13 @@
+variant,route,vus,duration_s,requests,failed_checks,rps,p95_ms,app_cpu_us_per_req,search_cpu_us_per_req,http_opened_delta
+warm-stock,/api/v1/products,200,5,24319,0,4821.75,50.12,2426.1,437.3,18
+stock,/api/v1/products,200,30,146586,0,4879.49,49.78,2404.5,434.1,12
+warm-jit,/api/v1/products,200,5,23562,0,4676.93,48.28,2262.2,461.8,18
+jit,/api/v1/products,200,30,156673,0,5215.84,47.04,2187.6,450.8,15
+warm-base,/api/v1/products,200,5,24754,0,4892.05,85.29,2375.6,434.9,17
+base,/api/v1/products,200,30,148579,0,4530.28,206.85,2363.9,431.0,16
+warm-base,/api/v1/products,200,5,24694,0,4825.85,161.18,2375.4,433.8,16
+base,/api/v1/products,200,30,148631,0,4593.47,111.69,2370.7,431.4,16
+warm-jit,/api/v1/products,200,5,23878,0,4737.31,47.89,2249.9,469.5,19
+jit,/api/v1/products,200,30,155145,0,5164.91,47.53,2175.5,451.0,17
+warm-stock,/api/v1/products,200,5,24576,0,4877.56,49.01,2414.6,440.2,19
+stock,/api/v1/products,200,30,147089,0,4895.9,49.38,2412.8,434.1,17

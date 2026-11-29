@@ -1,0 +1,63 @@
+name: catalog-octane
+services:
+  app:
+    build: .
+    image: catalog-octane:local
+    environment:
+      APP_KEY: ${APP_KEY:?Set APP_KEY in .env}
+      OCTANE_WORKERS: ${OCTANE_WORKERS:-12}
+      DB_CONNECTION: pgsql
+      DB_HOST: postgres
+      DB_DATABASE: catalog
+      DB_USERNAME: catalog
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      OPENSEARCH_HOST: http://opensearch:9200
+      OPENSEARCH_PRODUCT_INDEX: products
+      OPENSEARCH_REFRESH: "false"
+      SESSION_DRIVER: array
+      CACHE_STORE: array
+      LOG_CHANNEL: stderr
+    ports:
+      - "127.0.0.1:${APP_PORT:-9511}:9501"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      opensearch:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9501/up"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: catalog
+      POSTGRES_USER: catalog
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "catalog", "-d", "catalog"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  opensearch:
+    image: opensearchproject/opensearch:2.19.3
+    environment:
+      discovery.type: single-node
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      DISABLE_SECURITY_PLUGIN: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms2g -Xmx2g"
+    cpus: ${OPENSEARCH_CPU_LIMIT:-8}
+    mem_limit: 4g
+    volumes:
+      - search:/usr/share/opensearch/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:9200/_cluster/health?wait_for_status=yellow"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+volumes:
+  pg:
+  search:

@@ -1,0 +1,210 @@
+name: catalog-prod
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: prod
+    image: catalog-app:prod
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /opt/www/runtime:rw,noexec,nosuid,size=128m
+      - /tmp:rw,noexec,nosuid,size=64m
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "${APP_PORT:-9501}:9501"
+      - "${METRICS_PORT:-9502}:9502"
+    environment:
+      APP_NAME: catalog
+      APP_ENV: prod
+      SCAN_CACHEABLE: "true"
+      SWOOLE_WORKER_NUM: ${SWOOLE_WORKER_NUM:-12}
+      SWOOLE_REACTOR_NUM: ${SWOOLE_REACTOR_NUM:-4}
+      DEFAULT_METRIC_INTERVAL: 2
+      METRIC_BUFFER_INTERVAL: 2
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: ${POSTGRES_DB:-catalog}
+      DB_USERNAME: ${POSTGRES_USER:-hyperf}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD for production}
+      DB_POOL_MIN: ${DB_POOL_MIN:-1}
+      DB_POOL_MAX: ${DB_POOL_MAX:-10}
+      DB_CONNECT_TIMEOUT: 5
+      DB_WAIT_TIMEOUT: 3
+      OPENSEARCH_HOST: http://opensearch:9200
+      OPENSEARCH_PRODUCT_INDEX: ${OPENSEARCH_PRODUCT_INDEX:-products}
+      OPENSEARCH_REFRESH: "${OPENSEARCH_REFRESH:-false}"
+      OPENSEARCH_CONNECT_TIMEOUT: ${OPENSEARCH_CONNECT_TIMEOUT:-3}
+      OPENSEARCH_TIMEOUT: ${OPENSEARCH_TIMEOUT:-5}
+      OPENSEARCH_POOL_WAIT_TIMEOUT: ${OPENSEARCH_POOL_WAIT_TIMEOUT:-3}
+      OPENSEARCH_COROUTINE_CONCURRENCY: ${OPENSEARCH_COROUTINE_CONCURRENCY:-11}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      opensearch:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9501/"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 20s
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-catalog}
+      POSTGRES_USER: ${POSTGRES_USER:-hyperf}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD for production}
+    command:
+      - postgres
+      - -c
+      - max_connections=200
+      - -c
+      - shared_buffers=${POSTGRES_SHARED_BUFFERS:-1GB}
+      - -c
+      - work_mem=${POSTGRES_WORK_MEM:-8MB}
+      - -c
+      - effective_cache_size=${POSTGRES_EFFECTIVE_CACHE_SIZE:-3GB}
+    deploy:
+      resources:
+        limits:
+          cpus: "${POSTGRES_CPU_LIMIT:-4.0}"
+          memory: "${POSTGRES_MEMORY_LIMIT:-4g}"
+        reservations:
+          cpus: "${POSTGRES_CPU_RESERVATION:-1.0}"
+          memory: "${POSTGRES_MEMORY_RESERVATION:-1g}"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  opensearch:
+    image: opensearchproject/opensearch:2.19.3
+    restart: unless-stopped
+    environment:
+      discovery.type: single-node
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      DISABLE_SECURITY_PLUGIN: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms${OPENSEARCH_HEAP:-2g} -Xmx${OPENSEARCH_HEAP:-2g}"
+      bootstrap.memory_lock: "true"
+    deploy:
+      resources:
+        limits:
+          cpus: "${OPENSEARCH_CPU_LIMIT:-4.0}"
+          memory: "${OPENSEARCH_MEMORY_LIMIT:-4g}"
+        reservations:
+          cpus: "${OPENSEARCH_CPU_RESERVATION:-1.0}"
+          memory: "${OPENSEARCH_MEMORY_RESERVATION:-2g}"
+    volumes:
+      - opensearch_data:/usr/share/opensearch/data
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65535
+        hard: 65535
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS 'http://127.0.0.1:9200/_cluster/health?wait_for_status=yellow&timeout=3s' >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles: ["loadtest"]
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=7d
+      - --web.enable-remote-write-receiver
+    ports:
+      - "${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9090/-/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  grafana:
+    image: grafana/grafana:11.5.2
+    profiles: ["loadtest"]
+    restart: unless-stopped
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+    ports:
+      - "${GRAFANA_PORT:-3000}:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./docker/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./docker/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  cadvisor:
+    image: ghcr.io/google/cadvisor:0.55.1
+    profiles: ["loadtest"]
+    restart: unless-stopped
+    privileged: true
+    devices:
+      - /dev/kmsg:/dev/kmsg
+    ports:
+      - "${CADVISOR_PORT:-8080}:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+      - /dev/disk:/dev/disk:ro
+
+  k6:
+    image: grafana/k6:0.57.0
+    profiles: ["loadtest"]
+    tty: true
+    user: "${K6_UID:-1000}:${K6_GID:-1000}"
+    environment:
+      BASE_URL: http://app:9501
+      K6_WEB_DASHBOARD: "true"
+      K6_WEB_DASHBOARD_HOST: 0.0.0.0
+      K6_WEB_DASHBOARD_PORT: 5665
+      K6_WEB_DASHBOARD_EXPORT: /scripts/reports/prod-read.html
+      K6_PROMETHEUS_RW_SERVER_URL: http://prometheus:9090/api/v1/write
+      K6_PROMETHEUS_RW_TREND_STATS: avg,min,med,max,p(90),p(95),p(99)
+      K6_PROMETHEUS_RW_STALE_MARKERS: "false"
+      K6_PROMETHEUS_RW_LABELS: environment=prod,service=catalog
+    command: ["run", "--out", "experimental-prometheus-rw", "--tag", "testid=prod-read-local", "/scripts/catalog-read.js"]
+    ports:
+      - "${K6_DASHBOARD_PORT:-5665}:5665"
+    volumes:
+      - ./loadtests:/scripts
+    depends_on:
+      app:
+        condition: service_healthy
+      prometheus:
+        condition: service_started
+
+volumes:
+  postgres_data:
+  opensearch_data:
+  prometheus_data:
+  grafana_data:

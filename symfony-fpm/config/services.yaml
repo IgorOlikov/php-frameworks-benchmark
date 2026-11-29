@@ -1,0 +1,25 @@
+services:
+  _defaults: { autowire: true, autoconfigure: true }
+  App\Http\:
+    resource: '../src/Http/'
+    tags: ['controller.service_arguments']
+  App\Application\Catalog\UseCase\:
+    resource: '../src/Application/Catalog/UseCase/'
+  App\Adapter\Out\:
+    resource: '../src/Adapter/Out/'
+    exclude: '../src/Adapter/Out/Persistence/PostgreSQL/ConnectionFactory.php'
+  App\Application\Ports\Out\ProductRepositoryInterface: '@App\Adapter\Out\Persistence\PostgreSQL\PostgreSQLProductRepository'
+  App\Application\Ports\Out\ProductSearchInterface: '@App\Adapter\Out\Search\OpenSearch\OpenSearchProductSearch'
+  App\Adapter\Out\Search\OpenSearch\OpenSearchProductSearch:
+    arguments:
+      $settings:
+        host: '%env(OPENSEARCH_HOST)%'
+        index: '%env(OPENSEARCH_PRODUCT_INDEX)%'
+        refresh: '%env(bool:OPENSEARCH_REFRESH)%'
+        unix_socket: '%env(OPENSEARCH_PROXY_SOCKET)%'
+        connect_timeout: 3
+        timeout: 5
+  PDO:
+    class: PDO
+    factory: ['App\Adapter\Out\Persistence\PostgreSQL\ConnectionFactory', 'create']
+    arguments: ['%env(DB_DSN)%', '%env(DB_USER)%', '%env(DB_PASSWORD)%']

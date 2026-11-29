@@ -1,0 +1,6 @@
+.env
+.git
+.idea
+vendor
+var
+loadtests/reports

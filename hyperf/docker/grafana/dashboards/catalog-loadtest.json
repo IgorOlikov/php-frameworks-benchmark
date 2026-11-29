@@ -1,0 +1,110 @@
+{
+  "title": "Catalog Load Testing",
+  "uid": "catalog-loadtest",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "time": {"from": "now-15m", "to": "now"},
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "k6 requests per second",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+      "fieldConfig": {"defaults": {"unit": "reqps"}, "overrides": []},
+      "targets": [{"refId": "A", "expr": "sum(rate(k6_http_reqs_total[15s]))", "legendFormat": "RPS"}]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "k6 latency percentiles",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "fieldConfig": {"defaults": {"unit": "s"}, "overrides": []},
+      "targets": [
+        {"refId": "A", "expr": "k6_http_req_duration_p95", "legendFormat": "p95"},
+        {"refId": "B", "expr": "k6_http_req_duration_p99", "legendFormat": "p99"}
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Worker CPU cores",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+      "fieldConfig": {"defaults": {"unit": "none"}, "overrides": []},
+      "targets": [{
+        "refId": "A",
+        "expr": "sum by (worker) (rate(catalog_ru_utime_tv_sec[15s]) + rate(catalog_ru_stime_tv_sec[15s]) + rate(catalog_ru_utime_tv_usec[15s]) / 1000000 + rate(catalog_ru_stime_tv_usec[15s]) / 1000000)",
+        "legendFormat": "worker {{worker}}"
+      }]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Worker PHP memory",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+      "fieldConfig": {"defaults": {"unit": "bytes"}, "overrides": []},
+      "targets": [{"refId": "A", "expr": "catalog_memory_usage", "legendFormat": "worker {{worker}}"}]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Worker maximum RSS",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 16},
+      "fieldConfig": {"defaults": {"unit": "bytes"}, "overrides": []},
+      "targets": [{"refId": "A", "expr": "catalog_ru_maxrss * 1024", "legendFormat": "worker {{worker}}"}]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Coroutines",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 16},
+      "fieldConfig": {"defaults": {"unit": "none"}, "overrides": []},
+      "targets": [{"refId": "A", "expr": "catalog_coroutine_num", "legendFormat": "coroutines"}]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "HTTP p95 by route",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 24},
+      "fieldConfig": {"defaults": {"unit": "s"}, "overrides": []},
+      "targets": [{"refId": "A", "expr": "histogram_quantile(0.95, sum by (le, request_path) (rate(catalog_http_requests_bucket[15s])))", "legendFormat": "{{request_path}}"}]
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "PostgreSQL pool connections",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 24},
+      "fieldConfig": {"defaults": {"unit": "none"}, "overrides": []},
+      "targets": [
+        {"refId": "A", "expr": "catalog_postgresql_connections_in_use", "legendFormat": "in use / worker {{worker}}"},
+        {"refId": "B", "expr": "catalog_postgresql_max_connections", "legendFormat": "max / worker {{worker}}"}
+      ]
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "App container CPU cores",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 32},
+      "fieldConfig": {"defaults": {"unit": "none"}, "overrides": []},
+      "targets": [{"refId": "A", "expr": "rate(container_cpu_usage_seconds_total{name=~\"heyerf-app-1\"}[15s])", "legendFormat": "app"}]
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "App container memory working set",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 32},
+      "fieldConfig": {"defaults": {"unit": "bytes"}, "overrides": []},
+      "targets": [{"refId": "A", "expr": "container_memory_working_set_bytes{name=~\"heyerf-app-1\"}", "legendFormat": "app"}]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+**
+!app/
+!bin/
+!config/
+!docker/
+!migrations/
+!seeders/
+!storage/
+!composer.json
+!composer.lock

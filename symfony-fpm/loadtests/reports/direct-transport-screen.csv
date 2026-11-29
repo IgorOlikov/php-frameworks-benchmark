@@ -1,0 +1,8 @@
+stage,framework,workers,route,vus,seconds,requests,failed_checks,good_rps,p95_ms,p99_ms
+warmup,fpm,12,search,200,6,1492,0,219.43,1087.68,1100.11
+warmup,rr,12,search,200,6,4204,0,661.92,413.5,468.13
+screen,fpm,4,search,200,12,15167,0,1241.82,260.19,597.52
+screen,fpm,8,search,200,12,26481,0,2186.34,115.93,125.56
+screen,fpm,12,search,200,12,33822,5592,2335.78,89.73,97.75
+screen,fpm,16,search,200,12,35307,7077,2335.58,87.17,96.91
+screen,fpm,24,search,200,12,35864,7634,2337.26,85.58,112.09

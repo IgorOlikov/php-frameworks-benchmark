@@ -1,0 +1,13 @@
+version: "3"
+server:
+  command: "php public/index.php"
+  env:
+    - APP_RUNTIME: Baldinof\RoadRunnerBundle\Runtime\Runtime
+http:
+  address: 0.0.0.0:9501
+  pool:
+    num_workers: 24
+    max_jobs: 10000
+logs:
+  mode: production
+  level: error

@@ -1,0 +1,7 @@
+order,stage,server,php,http_workers,vus,seconds,requests,good_rps,p95_ms,failed_checks
+1,warmup,FPM,8.4.27,16,200,10,27152,2696.06,77.59,0
+2,warmup,Octane,8.4.27,16,200,10,44852,4464.07,53.09,0
+3,compare,FPM,8.4.27,16,200,60,165025,2747.11,76.82,0
+4,compare,Octane,8.4.27,16,200,60,273229,4549.93,55.87,0
+5,compare,Octane,8.4.27,16,200,60,272118,4531.62,57.89,0
+6,compare,FPM,8.4.27,16,200,60,163110,2715.28,78.87,0

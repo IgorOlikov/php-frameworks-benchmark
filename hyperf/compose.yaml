@@ -1,0 +1,210 @@
+name: catalog-dev
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: dev
+    image: catalog-app:dev
+    entrypoint: ["sh", "docker/entrypoint-dev.sh"]
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-9501}:9501"
+      - "${METRICS_PORT:-9502}:9502"
+    environment:
+      APP_NAME: catalog
+      APP_ENV: dev
+      SCAN_CACHEABLE: "false"
+      SWOOLE_WORKER_NUM: ${SWOOLE_WORKER_NUM:-4}
+      SWOOLE_REACTOR_NUM: ${SWOOLE_REACTOR_NUM:-4}
+      DEFAULT_METRIC_INTERVAL: 2
+      METRIC_BUFFER_INTERVAL: 2
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: ${POSTGRES_DB:-catalog}
+      DB_USERNAME: ${POSTGRES_USER:-hyperf}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-hyperf}
+      DB_POOL_MIN: ${DB_POOL_MIN:-1}
+      DB_POOL_MAX: ${DB_POOL_MAX:-10}
+      DB_CONNECT_TIMEOUT: 5
+      DB_WAIT_TIMEOUT: 3
+      OPENSEARCH_HOST: http://opensearch:9200
+      OPENSEARCH_PRODUCT_INDEX: products
+      OPENSEARCH_REFRESH: "${OPENSEARCH_REFRESH:-true}"
+      OPENSEARCH_CONNECT_TIMEOUT: ${OPENSEARCH_CONNECT_TIMEOUT:-3}
+      OPENSEARCH_TIMEOUT: ${OPENSEARCH_TIMEOUT:-5}
+      OPENSEARCH_POOL_WAIT_TIMEOUT: ${OPENSEARCH_POOL_WAIT_TIMEOUT:-3}
+      OPENSEARCH_COROUTINE_CONCURRENCY: ${OPENSEARCH_COROUTINE_CONCURRENCY:-8}
+    volumes:
+      - .:/opt/www
+      - dev_vendor:/opt/www/vendor
+      - dev_runtime:/opt/www/runtime
+    depends_on:
+      postgres:
+        condition: service_healthy
+      opensearch:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9501/"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 20s
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-catalog}
+      POSTGRES_USER: ${POSTGRES_USER:-hyperf}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hyperf}
+    command:
+      - postgres
+      - -c
+      - max_connections=200
+      - -c
+      - shared_buffers=256MB
+      - -c
+      - work_mem=4MB
+      - -c
+      - effective_cache_size=768MB
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  opensearch:
+    image: opensearchproject/opensearch:2.19.3
+    restart: unless-stopped
+    environment:
+      discovery.type: single-node
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      DISABLE_SECURITY_PLUGIN: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m"
+      bootstrap.memory_lock: "true"
+    ports:
+      - "${OPENSEARCH_PORT:-9200}:9200"
+    volumes:
+      - opensearch_data:/usr/share/opensearch/data
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS 'http://127.0.0.1:9200/_cluster/health?wait_for_status=yellow&timeout=3s' >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  opensearch-dashboards:
+    image: opensearchproject/opensearch-dashboards:2.19.3
+    restart: unless-stopped
+    environment:
+      OPENSEARCH_HOSTS: '["http://opensearch:9200"]'
+      DISABLE_SECURITY_DASHBOARDS_PLUGIN: "true"
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+    ports:
+      - "${OPENSEARCH_DASHBOARDS_PORT:-5601}:5601"
+    depends_on:
+      opensearch:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:5601/api/status >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles: ["loadtest"]
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=7d
+      - --web.enable-remote-write-receiver
+    ports:
+      - "${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9090/-/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  grafana:
+    image: grafana/grafana:11.5.2
+    profiles: ["loadtest"]
+    restart: unless-stopped
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+    ports:
+      - "${GRAFANA_PORT:-3000}:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./docker/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./docker/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+
+  cadvisor:
+    image: ghcr.io/google/cadvisor:0.55.1
+    profiles: ["loadtest"]
+    restart: unless-stopped
+    privileged: true
+    devices:
+      - /dev/kmsg:/dev/kmsg
+    ports:
+      - "${CADVISOR_PORT:-8080}:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+      - /dev/disk:/dev/disk:ro
+
+  k6:
+    image: grafana/k6:0.57.0
+    profiles: ["loadtest"]
+    tty: true
+    user: "${K6_UID:-1000}:${K6_GID:-1000}"
+    environment:
+      BASE_URL: http://app:9501
+      K6_WEB_DASHBOARD: "true"
+      K6_WEB_DASHBOARD_HOST: 0.0.0.0
+      K6_WEB_DASHBOARD_PORT: 5665
+      K6_WEB_DASHBOARD_EXPORT: /scripts/reports/read.html
+      K6_PROMETHEUS_RW_SERVER_URL: http://prometheus:9090/api/v1/write
+      K6_PROMETHEUS_RW_TREND_STATS: avg,min,med,max,p(90),p(95),p(99)
+      K6_PROMETHEUS_RW_STALE_MARKERS: "false"
+      K6_PROMETHEUS_RW_LABELS: environment=local,service=catalog
+    command: ["run", "--out", "experimental-prometheus-rw", "--tag", "testid=read-local", "/scripts/catalog-read.js"]
+    ports:
+      - "${K6_DASHBOARD_PORT:-5665}:5665"
+    volumes:
+      - ./loadtests:/scripts
+    depends_on:
+      app:
+        condition: service_healthy
+      prometheus:
+        condition: service_started
+
+volumes:
+  dev_vendor:
+  dev_runtime:
+  postgres_data:
+  opensearch_data:
+  prometheus_data:
+  grafana_data:
